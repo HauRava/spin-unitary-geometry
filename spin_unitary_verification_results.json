@@ -1,0 +1,1429 @@
+{
+  "cech": {
+    "all_negative_support_patterns": [
+      {
+        "cohomology": [
+          1,
+          0,
+          0
+        ],
+        "complex_dimensions": [
+          3,
+          3,
+          1
+        ],
+        "negative_indices": []
+      },
+      {
+        "cohomology": [
+          0,
+          0,
+          0
+        ],
+        "complex_dimensions": [
+          1,
+          2,
+          1
+        ],
+        "negative_indices": [
+          0
+        ]
+      },
+      {
+        "cohomology": [
+          0,
+          0,
+          0
+        ],
+        "complex_dimensions": [
+          1,
+          2,
+          1
+        ],
+        "negative_indices": [
+          1
+        ]
+      },
+      {
+        "cohomology": [
+          0,
+          0,
+          0
+        ],
+        "complex_dimensions": [
+          0,
+          1,
+          1
+        ],
+        "negative_indices": [
+          0,
+          1
+        ]
+      },
+      {
+        "cohomology": [
+          0,
+          0,
+          0
+        ],
+        "complex_dimensions": [
+          1,
+          2,
+          1
+        ],
+        "negative_indices": [
+          2
+        ]
+      },
+      {
+        "cohomology": [
+          0,
+          0,
+          0
+        ],
+        "complex_dimensions": [
+          0,
+          1,
+          1
+        ],
+        "negative_indices": [
+          0,
+          2
+        ]
+      },
+      {
+        "cohomology": [
+          0,
+          0,
+          0
+        ],
+        "complex_dimensions": [
+          0,
+          1,
+          1
+        ],
+        "negative_indices": [
+          1,
+          2
+        ]
+      },
+      {
+        "cohomology": [
+          0,
+          0,
+          1
+        ],
+        "complex_dimensions": [
+          0,
+          0,
+          1
+        ],
+        "negative_indices": [
+          0,
+          1,
+          2
+        ]
+      }
+    ],
+    "integer_degree_regression": [
+      {
+        "h0": 0,
+        "h1": 0,
+        "h2": 36,
+        "k": -10,
+        "rr_index": 36
+      },
+      {
+        "h0": 0,
+        "h1": 0,
+        "h2": 28,
+        "k": -9,
+        "rr_index": 28
+      },
+      {
+        "h0": 0,
+        "h1": 0,
+        "h2": 21,
+        "k": -8,
+        "rr_index": 21
+      },
+      {
+        "h0": 0,
+        "h1": 0,
+        "h2": 15,
+        "k": -7,
+        "rr_index": 15
+      },
+      {
+        "h0": 0,
+        "h1": 0,
+        "h2": 10,
+        "k": -6,
+        "rr_index": 10
+      },
+      {
+        "h0": 0,
+        "h1": 0,
+        "h2": 6,
+        "k": -5,
+        "rr_index": 6
+      },
+      {
+        "h0": 0,
+        "h1": 0,
+        "h2": 3,
+        "k": -4,
+        "rr_index": 3
+      },
+      {
+        "h0": 0,
+        "h1": 0,
+        "h2": 1,
+        "k": -3,
+        "rr_index": 1
+      },
+      {
+        "h0": 0,
+        "h1": 0,
+        "h2": 0,
+        "k": -2,
+        "rr_index": 0
+      },
+      {
+        "h0": 0,
+        "h1": 0,
+        "h2": 0,
+        "k": -1,
+        "rr_index": 0
+      },
+      {
+        "h0": 1,
+        "h1": 0,
+        "h2": 0,
+        "k": 0,
+        "rr_index": 1
+      },
+      {
+        "h0": 3,
+        "h1": 0,
+        "h2": 0,
+        "k": 1,
+        "rr_index": 3
+      },
+      {
+        "h0": 6,
+        "h1": 0,
+        "h2": 0,
+        "k": 2,
+        "rr_index": 6
+      },
+      {
+        "h0": 10,
+        "h1": 0,
+        "h2": 0,
+        "k": 3,
+        "rr_index": 10
+      },
+      {
+        "h0": 15,
+        "h1": 0,
+        "h2": 0,
+        "k": 4,
+        "rr_index": 15
+      },
+      {
+        "h0": 21,
+        "h1": 0,
+        "h2": 0,
+        "k": 5,
+        "rr_index": 21
+      },
+      {
+        "h0": 28,
+        "h1": 0,
+        "h2": 0,
+        "k": 6,
+        "rr_index": 28
+      },
+      {
+        "h0": 36,
+        "h1": 0,
+        "h2": 0,
+        "k": 7,
+        "rr_index": 36
+      },
+      {
+        "h0": 45,
+        "h1": 0,
+        "h2": 0,
+        "k": 8,
+        "rr_index": 45
+      }
+    ],
+    "scope": "All 8 support patterns exact; integer degree list is regression only, not the general proof."
+  },
+  "chiral_current_and_threshold": {
+    "diagonal_chiral_blocks": "exactly zero",
+    "mixed_chirality_current_per_norm_squared": 1.0,
+    "one_form_basis": [
+      {
+        "gauge_basis_size": 1,
+        "one_form_basis_size": 4,
+        "rank": 1
+      },
+      {
+        "gauge_basis_size": 4,
+        "one_form_basis_size": 16,
+        "rank": 2
+      },
+      {
+        "gauge_basis_size": 9,
+        "one_form_basis_size": 36,
+        "rank": 3
+      },
+      {
+        "gauge_basis_size": 25,
+        "one_form_basis_size": 100,
+        "rank": 5
+      },
+      {
+        "gauge_basis_size": 36,
+        "one_form_basis_size": 144,
+        "rank": 6
+      }
+    ],
+    "scope": "Finite Clifford/current identity and strict-threshold counterexample; this finite rectangular model does not measure the CP2 spectral gap.",
+    "threshold_model": {
+      "cases": [
+        {
+          "index": 1,
+          "kernel_minus": 0,
+          "kernel_plus": 1,
+          "t": "-1"
+        },
+        {
+          "index": 1,
+          "kernel_minus": 0,
+          "kernel_plus": 1,
+          "t": "0"
+        },
+        {
+          "index": 1,
+          "kernel_minus": 0,
+          "kernel_plus": 1,
+          "t": "1"
+        },
+        {
+          "index": 1,
+          "kernel_minus": 0,
+          "kernel_plus": 1,
+          "t": "3/2"
+        },
+        {
+          "index": 1,
+          "kernel_minus": 1,
+          "kernel_plus": 2,
+          "t": "2"
+        },
+        {
+          "index": 1,
+          "kernel_minus": 0,
+          "kernel_plus": 1,
+          "t": "5/2"
+        },
+        {
+          "index": 1,
+          "kernel_minus": 0,
+          "kernel_plus": 1,
+          "t": "3"
+        }
+      ],
+      "delta": 2,
+      "perturbation_norm": 1
+    },
+    "total_matrices": 300
+  },
+  "conjugation_and_spectral_gap": {
+    "affine_exact_rational_comparisons": 12,
+    "affine_points_real_slices": [
+      [
+        "0",
+        "0"
+      ],
+      [
+        "1",
+        "-2"
+      ],
+      [
+        "1/2",
+        "2/3"
+      ],
+      [
+        "2/5",
+        "-7/11"
+      ]
+    ],
+    "analytic_squared_gap_in_pi_units": 8,
+    "charge_conjugation_square": -1,
+    "fs_chart": "omega=i partial barpartial log(1+|z|^2)/(2 pi)",
+    "homogeneous_section_coefficients": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        2,
+        -3,
+        1
+      ]
+    ],
+    "scalar_curvature_in_pi_units": 24,
+    "scope": "Matrix identities and local chart checks; global lower bound and saturation are proved in the manuscripts.",
+    "self_dual_generators_kill_negative_chirality": 3,
+    "twistor_projection_rank": 12
+  },
+  "cp2_ranks": [
+    {
+      "action_in_units_pi2_over_g2": "1/2",
+      "central_period": "1/2",
+      "extended_action_in_units_pi2_over_g2": "1",
+      "extended_index": 0,
+      "extended_rank": 2,
+      "index": 0,
+      "n": 1,
+      "role": "discovery/baseline"
+    },
+    {
+      "action_in_units_pi2_over_g2": "3/2",
+      "central_period": "1/6",
+      "extended_action_in_units_pi2_over_g2": "2",
+      "extended_index": 0,
+      "extended_rank": 4,
+      "index": 0,
+      "n": 3,
+      "role": "discovery/baseline"
+    },
+    {
+      "action_in_units_pi2_over_g2": "13/2",
+      "central_period": "1/10",
+      "extended_action_in_units_pi2_over_g2": "7",
+      "extended_index": 1,
+      "extended_rank": 6,
+      "index": 1,
+      "n": 5,
+      "role": "discovery/baseline"
+    },
+    {
+      "action_in_units_pi2_over_g2": "31/2",
+      "central_period": "1/14",
+      "extended_action_in_units_pi2_over_g2": "16",
+      "extended_index": 3,
+      "extended_rank": 8,
+      "index": 3,
+      "n": 7,
+      "role": "confirmation"
+    },
+    {
+      "action_in_units_pi2_over_g2": "57/2",
+      "central_period": "1/18",
+      "extended_action_in_units_pi2_over_g2": "29",
+      "extended_index": 6,
+      "extended_rank": 10,
+      "index": 6,
+      "n": 9,
+      "role": "confirmation"
+    },
+    {
+      "action_in_units_pi2_over_g2": "91/2",
+      "central_period": "1/22",
+      "extended_action_in_units_pi2_over_g2": "46",
+      "extended_index": 10,
+      "extended_rank": 12,
+      "index": 10,
+      "n": 11,
+      "role": "confirmation"
+    }
+  ],
+  "curvature_space": {
+    "dimension": 4,
+    "generators": 55,
+    "result": "Clifford curvature contraction equals scalar curvature/4 exactly",
+    "span_rank": 20
+  },
+  "environment": {
+    "numpy": "2.3.5",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "randomness": "none; no seed required"
+  },
+  "exact_polynomials": {
+    "action_index_identity": true,
+    "anomaly_degree_6": [
+      {
+        "coefficient": "1/6",
+        "powers": {
+          "k": -3,
+          "n": -2,
+          "x": 3
+        }
+      },
+      {
+        "coefficient": "1/2",
+        "powers": {
+          "k": -1,
+          "n": -1,
+          "t2": 1,
+          "x": 1
+        }
+      },
+      {
+        "coefficient": "-1/24",
+        "powers": {
+          "k": -1,
+          "p1": 1,
+          "x": 1
+        }
+      },
+      {
+        "coefficient": "1/6",
+        "powers": {
+          "t3": 1
+        }
+      }
+    ],
+    "cp2_index_as_polynomial_in_r": [
+      {
+        "coefficient": "-1/2",
+        "powers": {
+          "r": 1
+        }
+      },
+      {
+        "coefficient": "1/2",
+        "powers": {
+          "r": 2
+        }
+      }
+    ],
+    "cp2_sum_squared_fluxes": [
+      {
+        "coefficient": "1/4",
+        "powers": {}
+      },
+      {
+        "coefficient": "-1/2",
+        "powers": {
+          "r": 1
+        }
+      },
+      {
+        "coefficient": "1",
+        "powers": {
+          "r": 2
+        }
+      }
+    ],
+    "index_degree_4": [
+      {
+        "coefficient": "1/2",
+        "powers": {
+          "k": -2,
+          "n": -1,
+          "x": 2
+        }
+      },
+      {
+        "coefficient": "1/2",
+        "powers": {
+          "t2": 1
+        }
+      },
+      {
+        "coefficient": "-1/24",
+        "powers": {
+          "n": 1,
+          "p1": 1
+        }
+      }
+    ],
+    "odd_integral_regrouping": true,
+    "rr_spin_c_equality": true,
+    "stabilization_anomaly_difference": [
+      {
+        "coefficient": "1/48",
+        "powers": {
+          "p1": 1,
+          "x": 1
+        }
+      },
+      {
+        "coefficient": "-1/48",
+        "powers": {
+          "x": 3
+        }
+      }
+    ],
+    "stabilization_index_4": [
+      {
+        "coefficient": "-1/24",
+        "powers": {
+          "p1": 1
+        }
+      },
+      {
+        "coefficient": "1/8",
+        "powers": {
+          "x": 2
+        }
+      }
+    ]
+  },
+  "fock": {
+    "half_spin_and_U4_central_parity": {
+      "half_0_parity_0": 8,
+      "half_0_parity_1": 8,
+      "half_1_parity_0": 8,
+      "half_1_parity_1": 8
+    },
+    "internal_U5_scalar_weights": {
+      "-1/2": 10,
+      "-3/2": 5,
+      "-5/2": 1,
+      "1/2": 10,
+      "3/2": 5,
+      "5/2": 1
+    }
+  },
+  "fourier_blocks": {
+    "arithmetic": "NumPy complex128/float64",
+    "clifford_residual": 0.0,
+    "machine_epsilon": 2.220446049250313e-16,
+    "resolvent": {
+      "bound": 0.2579230144106907,
+      "derivative_norm": 0.14664343947804231,
+      "errors": [
+        {
+          "h": 0.2,
+          "spectral_norm_error": 0.0003736760258152646
+        },
+        {
+          "h": 0.1,
+          "spectral_norm_error": 9.357751631182996e-05
+        },
+        {
+          "h": 0.05,
+          "spectral_norm_error": 2.3404304622042755e-05
+        },
+        {
+          "h": 0.025,
+          "spectral_norm_error": 5.85169679693289e-06
+        },
+        {
+          "h": 0.0125,
+          "spectral_norm_error": 1.4629629967955662e-06
+        }
+      ],
+      "halving_ratios": [
+        3.993224446885912,
+        3.998303637857129,
+        3.9995757528499927,
+        3.999893920591488
+      ],
+      "momentum": [
+        0.3,
+        -0.7,
+        0.2,
+        0.9
+      ],
+      "perturbation": [
+        0.17,
+        0.23,
+        -0.31,
+        0.11
+      ],
+      "z": [
+        0.7,
+        1.3
+      ]
+    },
+    "scope": "Exact Fourier-block matrices; not a discretization of the CP2 operator or a PDE proof.",
+    "spectra": [
+      {
+        "beta": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "lengths": [
+          1.0,
+          1.3,
+          1.7,
+          2.1
+        ],
+        "max_eigenvalue_error": 0.0,
+        "mode": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "role": "baseline"
+      },
+      {
+        "beta": [
+          0.5,
+          0,
+          0,
+          0
+        ],
+        "lengths": [
+          1.0,
+          1.3,
+          1.7,
+          2.1
+        ],
+        "max_eigenvalue_error": 0.0,
+        "mode": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "role": "baseline"
+      },
+      {
+        "beta": [
+          0.13,
+          0.27,
+          0.41,
+          0.07
+        ],
+        "lengths": [
+          1.0,
+          1.3,
+          1.7,
+          2.1
+        ],
+        "max_eigenvalue_error": 5.329070518200751e-15,
+        "mode": [
+          1,
+          -2,
+          0,
+          3
+        ],
+        "role": "confirmation"
+      },
+      {
+        "beta": [
+          0.37,
+          0.11,
+          0.23,
+          0.43
+        ],
+        "lengths": [
+          1.0,
+          1.3,
+          1.7,
+          2.1
+        ],
+        "max_eigenvalue_error": 0.0,
+        "mode": [
+          -2,
+          1,
+          3,
+          -1
+        ],
+        "role": "confirmation"
+      }
+    ]
+  },
+  "inputs_sha256": {
+    "spin_unitary_complete.tex": "fa122d5ea9a86077b2ba9568361dbfe359664aa19a9a68235940f85e5b80ecb7",
+    "spin_unitary_compressed_physics.tex": "efae51fd5d0b19a7d11559168b5dd2a08381082fbe443ddc70841b69c7568c08",
+    "spin_unitary_verify.py": "8110cf09897ff9aaa6277d432f72543223f9e636a447ee9a3a5e728bfef882e2"
+  },
+  "reverse_reductions": {
+    "auxiliary_twist_degrees": [
+      -3,
+      3
+    ],
+    "cp2_fixed_rank6_index": 1,
+    "cp2_input_B_line_degrees": [
+      -2,
+      0,
+      0,
+      0,
+      0,
+      -1
+    ],
+    "cp2_rows": [
+      {
+        "line_degree": -8,
+        "odd_source_index": -27,
+        "parallel_line_in_fixed_connection": false
+      },
+      {
+        "line_degree": -7,
+        "odd_source_index": -20,
+        "parallel_line_in_fixed_connection": false
+      },
+      {
+        "line_degree": -6,
+        "odd_source_index": -14,
+        "parallel_line_in_fixed_connection": false
+      },
+      {
+        "line_degree": -5,
+        "odd_source_index": -9,
+        "parallel_line_in_fixed_connection": false
+      },
+      {
+        "line_degree": -4,
+        "odd_source_index": -5,
+        "parallel_line_in_fixed_connection": false
+      },
+      {
+        "line_degree": -3,
+        "odd_source_index": -2,
+        "parallel_line_in_fixed_connection": false
+      },
+      {
+        "line_degree": -2,
+        "odd_source_index": 0,
+        "parallel_line_in_fixed_connection": true
+      },
+      {
+        "line_degree": -1,
+        "odd_source_index": 1,
+        "parallel_line_in_fixed_connection": true
+      },
+      {
+        "line_degree": 0,
+        "odd_source_index": 1,
+        "parallel_line_in_fixed_connection": true
+      },
+      {
+        "line_degree": 1,
+        "odd_source_index": 0,
+        "parallel_line_in_fixed_connection": false
+      },
+      {
+        "line_degree": 2,
+        "odd_source_index": -2,
+        "parallel_line_in_fixed_connection": false
+      },
+      {
+        "line_degree": 3,
+        "odd_source_index": -5,
+        "parallel_line_in_fixed_connection": false
+      },
+      {
+        "line_degree": 4,
+        "odd_source_index": -9,
+        "parallel_line_in_fixed_connection": false
+      },
+      {
+        "line_degree": 5,
+        "odd_source_index": -14,
+        "parallel_line_in_fixed_connection": false
+      },
+      {
+        "line_degree": 6,
+        "odd_source_index": -20,
+        "parallel_line_in_fixed_connection": false
+      },
+      {
+        "line_degree": 7,
+        "odd_source_index": -27,
+        "parallel_line_in_fixed_connection": false
+      },
+      {
+        "line_degree": 8,
+        "odd_source_index": -35,
+        "parallel_line_in_fixed_connection": false
+      }
+    ],
+    "degree_to_parallel_projective_dimension": {
+      "-1": 0,
+      "-2": 0,
+      "0": 3
+    },
+    "rank2_split_CP2_root_identity_cases": 729,
+    "scope": "Tests the index and obstruction polynomials, not existence of smooth sections by sampling."
+  },
+  "schema_version": 3,
+  "status": "passed",
+  "target_rank_divisor": {
+    "odd_exterior_gcd_n_and_value": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        5,
+        1
+      ],
+      [
+        6,
+        2
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        8,
+        8
+      ],
+      [
+        9,
+        1
+      ],
+      [
+        10,
+        2
+      ],
+      [
+        11,
+        1
+      ],
+      [
+        12,
+        4
+      ],
+      [
+        13,
+        1
+      ],
+      [
+        14,
+        2
+      ],
+      [
+        15,
+        1
+      ],
+      [
+        16,
+        16
+      ],
+      [
+        17,
+        1
+      ],
+      [
+        18,
+        2
+      ],
+      [
+        19,
+        1
+      ],
+      [
+        20,
+        4
+      ],
+      [
+        21,
+        1
+      ],
+      [
+        22,
+        2
+      ],
+      [
+        23,
+        1
+      ],
+      [
+        24,
+        8
+      ],
+      [
+        25,
+        1
+      ],
+      [
+        26,
+        2
+      ],
+      [
+        27,
+        1
+      ],
+      [
+        28,
+        4
+      ],
+      [
+        29,
+        1
+      ],
+      [
+        30,
+        2
+      ],
+      [
+        31,
+        1
+      ],
+      [
+        32,
+        32
+      ],
+      [
+        33,
+        1
+      ],
+      [
+        34,
+        2
+      ],
+      [
+        35,
+        1
+      ],
+      [
+        36,
+        4
+      ],
+      [
+        37,
+        1
+      ],
+      [
+        38,
+        2
+      ],
+      [
+        39,
+        1
+      ],
+      [
+        40,
+        8
+      ],
+      [
+        41,
+        1
+      ],
+      [
+        42,
+        2
+      ],
+      [
+        43,
+        1
+      ],
+      [
+        44,
+        4
+      ],
+      [
+        45,
+        1
+      ],
+      [
+        46,
+        2
+      ],
+      [
+        47,
+        1
+      ],
+      [
+        48,
+        16
+      ],
+      [
+        49,
+        1
+      ],
+      [
+        50,
+        2
+      ],
+      [
+        51,
+        1
+      ],
+      [
+        52,
+        4
+      ],
+      [
+        53,
+        1
+      ],
+      [
+        54,
+        2
+      ],
+      [
+        55,
+        1
+      ],
+      [
+        56,
+        8
+      ],
+      [
+        57,
+        1
+      ],
+      [
+        58,
+        2
+      ],
+      [
+        59,
+        1
+      ],
+      [
+        60,
+        4
+      ],
+      [
+        61,
+        1
+      ],
+      [
+        62,
+        2
+      ],
+      [
+        63,
+        1
+      ],
+      [
+        64,
+        64
+      ],
+      [
+        65,
+        1
+      ],
+      [
+        66,
+        2
+      ],
+      [
+        67,
+        1
+      ],
+      [
+        68,
+        4
+      ],
+      [
+        69,
+        1
+      ],
+      [
+        70,
+        2
+      ],
+      [
+        71,
+        1
+      ],
+      [
+        72,
+        8
+      ],
+      [
+        73,
+        1
+      ],
+      [
+        74,
+        2
+      ],
+      [
+        75,
+        1
+      ],
+      [
+        76,
+        4
+      ],
+      [
+        77,
+        1
+      ],
+      [
+        78,
+        2
+      ],
+      [
+        79,
+        1
+      ],
+      [
+        80,
+        16
+      ],
+      [
+        81,
+        1
+      ],
+      [
+        82,
+        2
+      ],
+      [
+        83,
+        1
+      ],
+      [
+        84,
+        4
+      ],
+      [
+        85,
+        1
+      ],
+      [
+        86,
+        2
+      ],
+      [
+        87,
+        1
+      ],
+      [
+        88,
+        8
+      ],
+      [
+        89,
+        1
+      ],
+      [
+        90,
+        2
+      ],
+      [
+        91,
+        1
+      ],
+      [
+        92,
+        4
+      ],
+      [
+        93,
+        1
+      ],
+      [
+        94,
+        2
+      ],
+      [
+        95,
+        1
+      ],
+      [
+        96,
+        32
+      ],
+      [
+        97,
+        1
+      ],
+      [
+        98,
+        2
+      ],
+      [
+        99,
+        1
+      ],
+      [
+        100,
+        4
+      ],
+      [
+        101,
+        1
+      ],
+      [
+        102,
+        2
+      ],
+      [
+        103,
+        1
+      ],
+      [
+        104,
+        8
+      ],
+      [
+        105,
+        1
+      ],
+      [
+        106,
+        2
+      ],
+      [
+        107,
+        1
+      ],
+      [
+        108,
+        4
+      ],
+      [
+        109,
+        1
+      ],
+      [
+        110,
+        2
+      ],
+      [
+        111,
+        1
+      ],
+      [
+        112,
+        16
+      ],
+      [
+        113,
+        1
+      ],
+      [
+        114,
+        2
+      ],
+      [
+        115,
+        1
+      ],
+      [
+        116,
+        4
+      ],
+      [
+        117,
+        1
+      ],
+      [
+        118,
+        2
+      ],
+      [
+        119,
+        1
+      ],
+      [
+        120,
+        8
+      ],
+      [
+        121,
+        1
+      ],
+      [
+        122,
+        2
+      ],
+      [
+        123,
+        1
+      ],
+      [
+        124,
+        4
+      ],
+      [
+        125,
+        1
+      ],
+      [
+        126,
+        2
+      ],
+      [
+        127,
+        1
+      ],
+      [
+        128,
+        128
+      ]
+    ],
+    "rank6_first_eventually_even_for_these_generators": 36,
+    "rank6_generators": [
+      6,
+      20
+    ],
+    "rank6_test_endpoint": 120,
+    "scope": "Weyl test is finite; theorem and cofiniteness have analytic proofs.",
+    "weyl_dimension_rows": [
+      {
+        "n": 1,
+        "odd_polynomial_highest_weights": 2
+      },
+      {
+        "n": 2,
+        "odd_polynomial_highest_weights": 4
+      },
+      {
+        "n": 3,
+        "odd_polynomial_highest_weights": 10
+      },
+      {
+        "n": 4,
+        "odd_polynomial_highest_weights": 16
+      },
+      {
+        "n": 5,
+        "odd_polynomial_highest_weights": 28
+      },
+      {
+        "n": 6,
+        "odd_polynomial_highest_weights": 40
+      },
+      {
+        "n": 7,
+        "odd_polynomial_highest_weights": 60
+      },
+      {
+        "n": 8,
+        "odd_polynomial_highest_weights": 80
+      },
+      {
+        "n": 9,
+        "odd_polynomial_highest_weights": 110
+      },
+      {
+        "n": 10,
+        "odd_polynomial_highest_weights": 140
+      }
+    ],
+    "weyl_input": "all partitions of at most n parts, each between 0 and 3; odd sum"
+  }
+}

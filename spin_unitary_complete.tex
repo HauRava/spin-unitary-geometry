@@ -1,0 +1,2124 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype,booktabs,array,longtable}
+\usepackage{tocloft,float,needspace}
+\setlength{\cftbeforesecskip}{1pt}
+\setlength{\cftbeforesubsecskip}{0pt}
+\setlength{\cftbeforetoctitleskip}{0pt}
+\setlength{\cftaftertoctitleskip}{8pt}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{24,49,73}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\usepackage{bookmark}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Spin--unitary geometry}
+\fancyhead[R]{\small Hau Rava}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\emergencystretch}{2em}
+\setlist{itemsep=3pt,topsep=5pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\Spin}{Spin}
+\DeclareMathOperator{\Spinc}{Spin^c}
+\DeclareMathOperator{\SO}{SO}
+\DeclareMathOperator{\SU}{SU}
+\DeclareMathOperator{\U}{U}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Cl}{Cl}
+\DeclareMathOperator{\Scal}{Scal}
+\DeclareMathOperator{\ind}{ind}
+\DeclareMathOperator{\ch}{ch}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\spec}{spec}
+\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\Vol}{Vol}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\CP}{\mathbb{CP}}
+\newcommand{\Id}{\mathrm{id}}
+\newcommand{\W}{\mathcal W}
+\newcommand{\D}{\mathcal D}
+\newcommand{\cl}{\mathsf c}
+\newcommand{\Ahat}{\widehat A}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\gYM}{g_{\mathrm{YM}}}
+\hypersetup{pdftitle={Spin-Unitary Geometry: Rank Changes, Flux, and Dirac Zero Modes},pdfauthor={Hau Rava}}
+\title{\textbf{Spin--Unitary Geometry}\\[4pt]
+\Large Rank Changes, Flux, and Dirac Zero Modes\\[5pt]\large Complete derivations}
+\author{Hau Rava}
+\date{December 1, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the central quotient $G_{m,n}=(\Spin(m)\times\U(n))/\langle(-1,-I_n)\rangle$,
+matched lifting obstructions define a global Dirac operator even when
+its two local factors do not descend. We derive the odd-rank spin-c
+factorization and determine the gcd of target ranks of unitary maps
+preserving the central involution: it is the largest power of two
+dividing $n$, and all sufficiently large multiples occur. On a closed
+oriented four-manifold the determinant stabilization adds the conjugate
+spin-c operator. Conversely, for a fixed determinant-trivialized even
+target of rank at least four, every complex line type occurs in a smooth
+reverse reduction; in rank two we identify the Euler obstruction. We
+compute the source determinant and index for each reduction. On the
+normalized projective plane a self-dual odd-rank family and its induced
+stabilizations have $r(r-1)/2$ positive zero modes, no negative zero
+modes, and first nonzero squared eigenvalue $8\pi$, where $n=2r+1$ is
+the original rank. A single rank-six bundle of index one admits rank-five
+sources of index $1-j(j+1)/2$, $j\in\Z$, although its fixed connection
+preserves only three line degrees. We also obtain the normalized flux,
+gauge-action bound and local anomaly change, and distinguish the chiral
+classical critical pairs from quantum dynamics.
+\end{abstract}
+
+\section{Introduction and scope}
+
+A Lie algebra specifies infinitesimal transformations. It does not by itself
+specify which associated bundles exist, which representations define global
+fields, or which finite central identifications an embedding respects. These
+questions become explicit for
+\begin{equation}\label{eq:Gdef}
+G_{m,n}=\frac{\Spin(m)\times\U(n)}
+{\{(1,I_n),(-1,-I_n)\}}.
+\end{equation}
+The spin representation and the defining unitary representation each change
+sign on the identified element. Their tensor product therefore survives the
+quotient. The corresponding global construction is governed by matching
+lifting obstructions.
+
+Generalized $\Spin^G$ structures and this obstruction mechanism are established
+in gauge theory; see Teleman \cite[Proposition 1.1.1]{Teleman} and the $\Spin^u$ framework of
+Feehan--Leness \cite[Section 2.1]{FeehanLeness}. The purpose here is a self-contained
+derivation of their determinant and rank consequences, together with explicit
+operator calculations. The lifting mechanism is used as foundational
+mathematics. We ask which unitary rank changes preserve
+the quotient, what an odd-rank structure remembers, and whether a
+single even-rank background can have inequivalent odd-rank sources.
+The projective plane tests all three questions in a setting with an
+explicit Dirac operator. Its spin-c index has a standard flux description
+\cite[Sec.~2.4, eq.~(2.14)]{WWW}; related gauge spectra are discussed in
+\cite[Sec.~2.5]{DolanSzabo}.
+
+The distinction between $\U(n)/\{\pm I_n\}$ and
+$PU(n)=\U(n)/\U(1)$ is essential: they have different kernels, dimensions, and
+lifting problems. We write
+\begin{equation}
+H_n:=\U(n)/\{\pm I_n\}
+\end{equation}
+throughout, and reserve $PU(n)$ for the full scalar quotient.
+
+There are two uses of a spin group in the discussion. The group $\Spin(m)$ in
+\eqref{eq:Gdef} covers tangent rotations on an $m$-manifold. The group
+$\Spin(2n)$ in Section~\ref{sec:internal} covers real rotations of an internal
+$n$-dimensional complex vector space. Their determinant constructions are
+compared through explicit maps. Neither occurrence identifies the internal
+space with spacetime.
+
+\section{Main results and contributions}\label{sec:main}
+Fix the tangent-spin factor throughout. The statements below distinguish
+a map of symmetry groups, a reduction of a particular bundle, and a
+splitting respected by a connection.
+
+\paragraph{Compatible ranks.}
+If $\mathcal R_n$ is the set of dimensions of unitary representations
+with $\phi(-I_n)=-I_N$, then $\gcd\mathcal R_n=2^{\nu_2(n)}$, and every
+sufficiently large multiple occurs (Theorem~\ref{thm:rankdiv}).
+The sharp divisor uses the classical odd-binomial identity
+\cite{Mendelsohn,Hong}. In odd rank $n=2r+1$ the quotient gives
+$\W=S^c_L\otimes E$ with a specified $\det E\simeq L^{-r}$.
+
+\paragraph{Stabilization and its inverses.}
+On a closed oriented four-manifold the determinant embedding adds the
+conjugate spin-c spinor. With $c=c_1(L)$ and $\sigma=\sigma(M)$,
+\[
+I_{n+1}-I_n=\frac{\langle c^2,[M]\rangle-\sigma}{8}.
+\]
+Both chiral kernels are unchanged precisely when the induced spin-c
+Dirac operator is invertible. Conversely, for a fixed determinant-trivialized
+even target of rank $N\ge4$, every line type $T$ occurs in a smooth
+reverse reduction. Relative to an auxiliary spin-c determinant $K$,
+its source has $c_1(L_{\rm src})=-c_1(K)-2c_1(T)$
+(Theorem~\ref{thm:reverse}); rank two has an explicit Euler obstruction.
+
+\paragraph{The projective-plane family.}
+On $\CP^2$ with $\int_{\CP^1}\omega=1$, the split self-dual family and
+its induced extensions have
+\[
+(\dim\ker\D^+,\dim\ker\D^-)=\bigl(\tbinom r2,0\bigr),\qquad
+\min\spec(\D^+\D^-)=8\pi .
+\]
+The rank-six example has index one but admits rank-five smooth preimages
+of index $1-j(j+1)/2$, $j\in\Z$; only three line degrees are parallel
+for its given connection \eqref{eq:preimagesCP}. The flux index and
+line-twisted spectra on $\CP^2$ have precedents \cite{WWW,Pope,NakadPilca,DolanSpectrum}.
+The contribution here is their relation to forward extension, reverse
+reduction, and stability on the same spin--unitary background.
+
+\clearpage
+\begingroup
+\setcounter{tocdepth}{1}\small\tableofcontents
+\endgroup
+
+\section{Central extensions and the lifting equation}\label{sec:lifting}
+
+\subsection{Standing assumptions and notation}
+
+Unless a section states otherwise, $M$ is a smooth oriented Riemannian
+$m$-manifold, $m\geq3$, and $n\geq1$. Its oriented orthonormal frame bundle is
+$F_{\SO}(M)$. Bundles and connections are smooth. For spectral and index
+statements, $M$ is closed (compact without boundary); for an index, $m$ is even.
+These hypotheses avoid unspecified boundary conditions.
+
+Hermitian products are linear in the second entry. The symbol $g$
+denotes the metric and $\gYM$ the gauge coupling.
+The complex spin module is denoted $\Delta_m$, and Clifford multiplication
+satisfies
+\begin{equation}\label{eq:clifford}
+\cl(v)\cl(w)+\cl(w)\cl(v)=-2g(v,w)I,\qquad
+\cl(v)^*=-\cl(v).
+\end{equation}
+For even $m$, $\Delta_m$ is the full graded spin module
+$\Delta_m^+\oplus\Delta_m^-$; a single half-spin module is not a module for
+all Clifford vectors. Unitary connections and their curvatures are
+skew-Hermitian. Products of curvature forms mean wedge products with matrix
+multiplication. The trace is the defining complex trace. We use
+\begin{equation}\label{eq:normalizations}
+X=\frac{iF}{2\pi},\qquad X_0=\frac{iF_0}{2\pi},
+\qquad x=\frac{iF_L}{2\pi}.
+\end{equation}
+The differential form $x$ represents the real image of $c_1(L)$; it does
+not encode torsion in that integral class. These signs are the Chern
+convention for $\nabla=\dd+A$ with curvature $F=\dd A+A\wedge A$.
+A convention writing the same characteristic forms as $F/(2\pi i)$ uses
+the opposite signed curvature. The rational period units and all parity
+assertions are unchanged by a consistent conversion.
+
+
+\subsection{Three exact sequences}
+
+\begin{proposition}\label{prop:sequences}
+There are exact sequences
+\begin{align}
+1&\longrightarrow\U(n)\longrightarrow G_{m,n}
+ \longrightarrow\SO(m)\longrightarrow1,\label{eq:seq1}\\
+1&\longrightarrow\Spin(m)\longrightarrow G_{m,n}
+ \longrightarrow H_n\longrightarrow1,\label{eq:seq2}\\
+1&\longrightarrow\Z_2\longrightarrow G_{m,n}
+ \longrightarrow\SO(m)\times H_n\longrightarrow1.\label{eq:seq3}
+\end{align}
+The nonidentity element of the last kernel is
+$[1,-I_n]=[-1,I_n]$.
+\end{proposition}
+\begin{proof}
+The first two injections are $u\mapsto[1,u]$ and $s\mapsto[s,I_n]$.
+They are injective: the nontrivial relation has both components nontrivial.
+The first projection is $[s,u]\mapsto\pi_{\Spin}(s)$, and its kernel has
+representatives $[1,u]$, because $[-1,u]=[1,-u]$.
+The second projection is $[s,u]\mapsto[u]$; its kernel similarly has
+representatives $[s,I_n]$. For the product projection, its preimage of the
+identity consists before quotienting of four pairs
+$(\pm1,\pm I_n)$. Dividing by the diagonal pair leaves two elements.
+Each of the three projections is surjective, by lifting a representative of each target component.
+\end{proof}
+
+\begin{definition}
+For a principal $H_n$ bundle $Q\to M$, let $o_Q\in H^2(M;\Z_2)$ be the
+obstruction to lifting $Q$ through the double cover $\U(n)\to H_n$.
+A $G_{m,n}$ lift of the pair $(F_{\SO}(M),Q)$ consists of a principal
+$G_{m,n}$ bundle $P$ and a specified identification of its quotient through
+\eqref{eq:seq3} with $F_{\SO}(M)\times_M Q$.
+\end{definition}
+
+\subsection{The complete \v{C}ech argument}
+
+Choose a good open cover $\{U_i\}$ of $M$. Write $r_{ij}$ and $q_{ij}$
+for the transition functions of $F_{\SO}(M)$ and $Q$. On each overlap choose
+lifts $s_{ij}$ to $\Spin(m)$ and $u_{ij}$ to $\U(n)$, taking reversed
+transitions to be inverses. On triple overlaps,
+\begin{equation}\label{eq:cechsigns}
+s_{ij}s_{jk}s_{ki}=\eps^S_{ijk},\qquad
+u_{ij}u_{jk}u_{ki}=\eps^U_{ijk}I_n.
+\end{equation}
+Associativity makes these sign functions \v{C}ech two-cocycles. Changing a lift
+on an overlap multiplies the corresponding two-cocycle by a coboundary.
+Consequently $[\eps^S]=w_2(TM)$ and $[\eps^U]=o_Q$.
+
+\begin{theorem}[Obstruction matching]\label{thm:matching}
+The pair $(F_{\SO}(M),Q)$ has a $G_{m,n}$ lift if and only if
+\begin{equation}\label{eq:matching}
+w_2(TM)=o_Q.
+\end{equation}
+With the quotient bundle and the identification with it fixed, the
+equivalence classes of lifts form, when nonempty, an $H^1(M;\Z_2)$ torsor.
+\end{theorem}
+\begin{proof}
+The prospective transition functions $g_{ij}=[s_{ij},u_{ij}]$ multiply on a
+triple overlap to $[\eps^S_{ijk},\eps^U_{ijk}I_n]$. This is the identity
+exactly when the two signs coincide. Thus an actual lift implies
+\eqref{eq:matching}. Conversely, equality of the cohomology classes gives a
+sign one-cochain whose coboundary is $\eps^S(\eps^U)^{-1}$. Multiply, for
+example, the $u_{ij}$ by this one-cochain. The two sign cocycles then agree
+pointwise, and the $g_{ij}$ form a cocycle.
+
+For a fixed product bundle, two choices of lift transition functions differ
+by elements of the central kernel in \eqref{eq:seq3}. Their ratios are
+one-cocycles with values in $\Z_2$. Equivalences inducing the identity on the
+fixed quotient change these ratios by coboundaries. This proves a free,
+transitive $H^1(M;\Z_2)$ action.
+\end{proof}
+
+\begin{remark}[What is fixed in the torsor statement]
+The specified identification with the entire product bundle matters.
+If one forgets it, or permits arbitrary automorphisms of $Q$, the action
+can have stabilizers. The theorem is not a classification of all generalized
+spin structures using $H^1(M;\Z_2)$ alone. In particular the usual
+classification of $\Spinc$ structures with only tangent frames fixed involves
+$H^2(M;\Z)$.
+\end{remark}
+
+Equation~\eqref{eq:matching} can also be read as cancellation of two
+$\Z_2$ lifting gerbes: the tensor product of their sign cocycles has class
+$w_2(TM)+o_Q$. This restatement introduces no new assumption. It explains why
+the separate spin and unitary lifts may fail while their coupled object exists.
+
+\section{Representations and the global fermion bundle}
+
+\subsection{Descent of the defining fermion}
+
+The representation $\rho_\Delta$ satisfies $\rho_\Delta(-1)=-I$. Hence
+\begin{equation}
+R([s,u])=\rho_\Delta(s)\otimes u
+\end{equation}
+is well-defined, because the two minus signs multiply to $+1$.
+For a lift $P$, define
+\begin{equation}\label{eq:W}
+\W=P\times_{G_{m,n}}(\Delta_m\otimes\C^n).
+\end{equation}
+Its rank is $n\,2^{\lfloor m/2\rfloor}$. Clifford multiplication on the first
+factor is equivariant and therefore gives a global map
+$T^*M\otimes\W\to\W$. In even dimension it exchanges $\W^+$ and $\W^-$.
+
+In local terms the two would-be factors have triple products
+$\eps_{ijk}I$ and $\eps_{ijk}I_n$. Their tensor transition has triple product
+$I$. When the matched class is nonzero, this construction does not require
+either of those original factors to be an ordinary bundle.
+
+\subsection{The general parity selection rule}
+
+\begin{proposition}\label{prop:selection}
+Let $V$ be a representation of $\Spin(m)$ on which $-1$ acts by
+$(-1)^a$, and let $R$ be a unitary representation of $\U(n)$ on which
+$-I_n$ acts by $(-1)^b$. Then $V\otimes R$ descends to $G_{m,n}$
+if and only if $a+b$ is even.
+\end{proposition}
+\begin{proof}
+The generator $(-1,-I_n)$ acts on the tensor product by $(-1)^{a+b}$.
+A representation factors through a quotient exactly when its kernel
+contains the subgroup being divided out.
+\end{proof}
+
+For a spinor, $a=1$, so its unitary factor must be odd under $-I_n$.
+For an irreducible $\U(n)$ representation of integral highest weight
+$\lambda=(\lambda_1,\ldots,\lambda_n)$, the scalar matrix $zI_n$ acts by
+$z^{|\lambda|}$ with $|\lambda|=\sum_j\lambda_j$. Thus the criterion is
+$|\lambda|$ odd for a spinor. In particular $\Lambda^p\C^n$ has parity
+$(-1)^p$, and a determinant twist changes that parity by $(-1)^{nk}$.
+For a reducible representation, the criterion is applied to each
+central eigenspace, not to an average of parities.
+
+This is a global field-content constraint. It does not supply an action or
+imply anomaly cancellation.
+
+\subsection{Holonomy and changes of lift}
+
+Fix compatible tangent and gauge connections. A based holonomy element in
+$G_{m,n}$ may be represented by $(h_S,h_U)$, with the simultaneous ambiguity
+$(h_S,h_U)\sim(-h_S,-h_U)$. Its action on $\W$ is
+\begin{equation}\label{eq:holonomy}
+U_\gamma=\rho_\Delta(h_S)\otimes h_U,
+\end{equation}
+which is independent of that representative. Changing the frame at the
+base point conjugates $U_\gamma$; $\Tr U_\gamma$ and its eigenvalues are
+therefore gauge invariant.
+
+A different lift of the fixed product bundle, specified by
+$\alpha\in H^1(M;\Z_2)$, changes $\W$ to
+\begin{equation}\label{eq:liftline}
+\W_\alpha\simeq\W\otimes\ell_\alpha,
+\end{equation}
+where $\ell_\alpha$ is the flat complex line with holonomy
+$(-1)^{\langle\alpha,\gamma\rangle}$. Indeed the nonidentity kernel element
+in \eqref{eq:seq3} acts as $-I$ on $\Delta_m\otimes\C^n$.
+Equation~\eqref{eq:liftline} is a change of the lift, whereas the simultaneous
+sign choice in \eqref{eq:holonomy} is only a change of representative of the
+same holonomy.
+
+\section{Determinant parity and the topology of the gauge quotient}
+\label{sec:parity}
+
+\subsection{Minimal determinant character}
+
+\begin{lemma}\label{lem:characters}
+Every continuous character $\U(n)\to\U(1)$ is $\det^k$ for a unique
+$k\in\Z$. For $m\geq3$, every continuous character of $G_{m,n}$
+pulls back to $\det^k$ on the product, with $nk$ even.
+\end{lemma}
+\begin{proof}
+A character is trivial on the commutator subgroup $\SU(n)$, so it factors
+through $\det:\U(n)\to\U(1)$. Continuous characters of the circle are its
+integer powers. The connected semisimple group $\Spin(m)$ has no nontrivial
+continuous characters. Finally $\det^k(-I_n)=(-1)^{nk}$, which must equal
+$1$ for descent.
+\end{proof}
+
+Put
+\begin{equation}\label{eq:k}
+k_n=\begin{cases}1,&n\text{ even},\\2,&n\text{ odd}.\end{cases}
+\qquad
+L=P\times_{\det^{k_n}}\C .
+\end{equation}
+This $L$ also comes from $Q$, since the character is already trivial on
+$\{\pm I_n\}$.
+
+\begin{theorem}[Rank parity]\label{thm:parity}
+The exponent $k_n$ is the least positive determinant exponent descending
+to $G_{m,n}$. If $n$ is odd, then
+\begin{equation}\label{eq:oddclass}
+c_1(L)\bmod2=o_Q=w_2(TM).
+\end{equation}
+If $n$ is even, $\det$ descends but its first Chern class need not detect
+$o_Q$.
+\end{theorem}
+\begin{proof}
+Minimality is Lemma~\ref{lem:characters}. Let $d_{ij}=\det u_{ij}$. The
+matched triple product gives
+\begin{equation}
+d_{ij}d_{jk}d_{ki}=\eps_{ijk}^{\,n}.
+\end{equation}
+For odd $n$, $d_{ij}^2$ are the transitions of $L$ and $d_{ij}$ are local
+square roots with obstruction $\eps_{ijk}$. The obstruction to a square
+root of a line bundle is its first Chern class modulo two, giving
+\eqref{eq:oddclass}. This assertion is integral, including torsion; it is
+not inferred solely from curvature periods. For even $n$, the $d_{ij}$
+already form a cocycle, with no equation tying $c_1(L)\bmod2$ to
+$\eps_{ijk}$. The explicit example in Section~\ref{sec:evenexample}
+shows that detection can fail.
+\end{proof}
+
+\subsection{Fundamental groups reveal the same split}
+
+\begin{proposition}\label{prop:pi1}
+The gauge quotient satisfies
+\begin{equation}
+\pi_1(H_n)\simeq
+\begin{cases}
+\Z,&n\text{ odd},\\
+\Z\oplus\Z_2,&n\text{ even}.
+\end{cases}
+\end{equation}
+For odd $n$, the character $\det^2$ maps the displayed generator to
+winding number one, and the double-cover obstruction detects its parity.
+For even $n$, $\det$ detects the $\Z$ summand while the cover
+$\U(n)\to H_n$ detects the $\Z_2$ summand.
+\end{proposition}
+\begin{proof}
+For $n\geq2$, use the simply connected cover
+$\SU(n)\times\R\to\U(n)$, $(B,t)\mapsto e^{it}B$. Its kernel is generated by
+\[
+a=(e^{-2\pi i/n}I_n,2\pi/n).
+\]
+If $n$ is even, the kernel of the composite map to $H_n$ is generated by
+$a$ and $b=(-I_n,0)$, with $b^2=1$ and no further relation. The determinant
+has winding one on $a$ and zero on $b$. Only $b$ ends at $-I_n$ upstairs.
+If $n$ is odd, the kernel of the composite is generated by
+\[
+c=(-e^{-\pi i/n}I_n,\pi/n),\qquad c^2=a.
+\]
+The first component has determinant one. The square determinant has winding
+one along this generator, whose image in $\U(n)$ ends at $-I_n$.
+For $n=1$, $H_1=\U(1)/\{\pm1\}$ is a circle and the same assertion follows
+from the covering $\R\to H_1$ of period $\pi$.
+\end{proof}
+
+Thus even rank has a sign sector invisible to the determinant already at
+the level of loops in the structure group. The cohomological example below
+realizes that sector on a non-spin manifold.
+
+\section{Canonical reduction in odd rank}\label{sec:factor}
+
+\subsection{The induced spin-c structure}
+
+For $n=2r+1$, the map
+\begin{equation}\label{eq:Phi}
+\Phi_n:G_{m,n}\longrightarrow\Spinc(m),\qquad
+[s,u]\longmapsto[s,\det u]
+\end{equation}
+is well-defined: replacing $(s,u)$ by $(-s,-u)$ changes both target
+components by a minus sign.
+
+\begin{proposition}
+For odd $n$, \eqref{eq:Phi} fits into an exact sequence
+\begin{equation}\label{eq:oddexact}
+1\longrightarrow\SU(n)\longrightarrow G_{m,n}
+\xrightarrow{\Phi_n}\Spinc(m)\longrightarrow1.
+\end{equation}
+An oriented manifold admits some $G_{m,n}$ structure in odd rank if and
+only if it admits a $\Spinc$ structure.
+\end{proposition}
+\begin{proof}
+Any target $[s,z]$ has a preimage obtained by choosing $u$ with determinant
+$z$. In the kernel, a representative can be chosen with $s=1$ and
+$\det u=1$, identifying it with $\SU(n)$. A given $G_{m,n}$ structure
+induces a $\Spinc$ structure by $\Phi_n$. Conversely the scalar inclusion
+$z\mapsto zI_n$ induces $\Spinc(m)\to G_{m,n}$ because it preserves the
+diagonal involution. Extension of a $\Spinc$ bundle along that homomorphism
+constructs a $G_{m,n}$ bundle.
+\end{proof}
+
+The scalar inclusion also works in even rank, so $\Spinc$ is sufficient
+for existence in every rank. Only the odd-rank converse has been proved
+here. No assertion that every oriented manifold admits an even-rank structure
+is implicit.
+
+\subsection{An ordinary bundle hidden in the odd-rank data}
+
+\begin{theorem}[Canonical factorization]\label{thm:factor}
+Let $n=2r+1$ and let $P$ be a $G_{m,n}$ structure. The representation
+\begin{equation}\label{eq:psi}
+\Psi_n([s,u])=(\det u)^{-1}u
+\end{equation}
+defines an ordinary rank-$n$ Hermitian bundle $E$. The induced $\Spinc$
+structure has determinant $L$ from \eqref{eq:k}, and
+\begin{equation}\label{eq:factor}
+\det E\simeq L^{-r},\qquad
+\W\simeq S_L^c\otimes E.
+\end{equation}
+Here $S_L^c$ denotes the spinor bundle of the induced $\Spinc$ structure,
+not a choice made solely from the isomorphism class of $L$.
+\end{theorem}
+\begin{proof}
+For odd $n$, $(\det(-u))^{-1}(-u)=(\det u)^{-1}u$, so
+\eqref{eq:psi} descends. Its determinant is
+\[
+\det((\det u)^{-1}u)=(\det u)^{1-n}
+=((\det u)^2)^{-r}.
+\]
+This proves the first relation in \eqref{eq:factor} at the representation
+level, including its determinant identification. The spin-c representation
+of $\Phi_n([s,u])$ is $\rho_\Delta(s)\det u$.
+Tensoring with \eqref{eq:psi} gives $\rho_\Delta(s)\otimes u$, proving the
+Clifford-module isomorphism.
+\end{proof}
+
+There is an inverse construction with exact determinant data. Define
+$\delta:\Spinc(m)\to\U(1)$ by $\delta([s,z])=z^2$ and
+\begin{equation}
+K_{m,n}=
+\{(a,B)\in\Spinc(m)\times\U(n):\det B=\delta(a)^{-r}\}.
+\end{equation}
+Then
+\begin{equation}\label{eq:fiberiso}
+[s,u]\longmapsto([s,\det u],(\det u)^{-1}u)
+\end{equation}
+is an isomorphism $G_{m,n}\simeq K_{m,n}$. To invert it, represent
+$a=[s,z]$ and set $u=zB$. The constraint implies
+$\det u=z^n z^{-2r}=z$. Replacing $(s,z)$ by $(-s,-z)$ replaces $u$
+by $-u$, leaving $[s,u]$ unchanged.
+
+Accordingly a spin-c structure, a Hermitian rank-$n$ bundle, and a specified
+unitary isomorphism $\det E\simeq L^{-r}$ reconstruct the odd-rank generalized
+spin structure. Keeping that isomorphism matters in comparisons of gauge
+groups and connections.
+
+\subsection{Connections in the factorization}
+
+Write the local unitary connection as $A$, with $a=\Tr A$ and
+$F=\dd A+A\wedge A$, $f=\Tr F=\dd a$. In odd rank the spin-c phase
+connection induced by $\Phi_n$ is $a$, and the determinant connection is
+$2a$. The connection induced on $E$ is
+\begin{equation}\label{eq:Econnection}
+A_E=A-aI_n,\qquad F_E=F-fI_n .
+\end{equation}
+Therefore the sum of the spin-c scalar connection $aI$ and $A_E$
+recovers $A$. Its trace obeys
+$\Tr F_E=(1-n)f=-rF_L$, precisely the curvature form of
+$\det E\simeq L^{-r}$.
+
+The factorization is a downward reconstruction of honest bundles inside the
+original structure. It does not require a square root of $L$ or a spin
+structure on $M$.
+
+\section{Rank changes and central compatibility}\label{sec:ranks}
+
+\subsection{The criterion}
+
+\begin{lemma}\label{lem:compat}
+A continuous homomorphism $\phi:\U(n)\to\U(N)$ induces
+\begin{equation}
+[s,u]\longmapsto[s,\phi(u)]
+\end{equation}
+from $G_{m,n}$ to $G_{m,N}$ if and only if
+$\phi(-I_n)=-I_N$.
+\end{lemma}
+\begin{proof}
+The source relation maps to $[-1,\phi(-I_n)]$. In the target this is
+the identity exactly when its second component is $-I_N$.
+\end{proof}
+
+\begin{theorem}[Even-to-odd obstruction]\label{thm:noevenodd}
+If $n$ is even and $\phi:\U(n)\to\U(N)$ is continuous with
+$\phi(-I_n)=-I_N$, then $N$ is even. In particular no such homomorphism
+exists for $N$ odd.
+\end{theorem}
+\begin{proof}
+The continuous character $\det\circ\phi$ equals $\det^k$ for some
+$k\in\Z$. Evaluation on $-I_n$ yields
+\begin{equation}
+(-1)^N=\det(\phi(-I_n))
+=(\det(-I_n))^k=1.
+\end{equation}
+Thus $N$ is even.
+\end{proof}
+
+Equivalently, any unitary representation of $\U(2r)$ on which $-I_{2r}$
+acts as minus the identity has even dimension. This statement includes
+reducible representations and arbitrary determinant twists.
+It is stronger than the failure of a particular block embedding.
+It concerns homomorphisms retaining the same tangent-spin factor, as in the
+lemma; it is not a classification of maps that mix tangent and internal
+factors or change the underlying group.
+
+An alternative proof uses a different representation constraint. Embed
+$\SU(2)$ in $\U(2r)$ by repeating its defining block $r$ times. Its
+central $-I_2$ maps to $-I_{2r}$. Restrict the target representation to
+this subgroup and decompose it into irreducibles
+$\operatorname{Sym}^{d}\C^2$. Such a summand has dimension $d+1$ and
+central sign $(-1)^d$. If the center acts as $-I_N$, every occurring $d$
+is odd, so every summand has even dimension and hence $N$ is even.
+
+
+\subsection{Which target ranks are possible?}
+
+Write $\mathcal R_n$ for the positive dimensions of continuous unitary
+representations of $\U(n)$ on which $-I_n$ acts as minus the identity.
+Representations may be reducible. This is exactly the set of target
+ranks for maps that leave the tangent-spin factor fixed.
+
+\begin{theorem}[Divisor of the allowed ranks]\label{thm:rankdiv}
+Let $d_n=2^{\nu_2(n)}$, where $\nu_2(n)$ is the exponent of $2$ in $n$.
+Then
+\begin{equation}\label{eq:rankdiv}
+\gcd\mathcal R_n=d_n,\qquad
+\mathcal R_n\subset d_n\mathbb N,\qquad
+d_n k\in\mathcal R_n\quad\text{for all sufficiently large integers }k.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Decompose a representation into weight spaces $V_w$ of the scalar circle:
+$zI_n$ acts on $V_w$ by $z^w$. Each space is $\U(n)$-invariant, and every
+occurring $w\in\Z$ is odd. Every continuous character of $\U(n)$ is a
+power of the determinant: it is trivial on the commutator group $\SU(n)$
+and descends to $\U(1)$. On $V_w$ the determinant character is thus
+$\det^{b_w}$ for some integer $b_w$. Evaluating it on all $zI_n$ gives
+$w\dim V_w=n b_w$. Therefore $d_n$ divides each $\dim V_w$, and divides
+the target rank. This argument also covers negative weights.
+
+For odd $n$ the determinant itself gives dimension one. For even $n$ the
+odd exterior powers have dimensions $\binom{n}{j}$, $j$ odd, and have the
+required sign. Their gcd divides $n$ because $j=1$ occurs. If $p$ is an
+odd prime dividing $n$, write $n=p^a u$, $p\nmid u$. The coefficient of
+$X^{p^a}$ in $(1+X)^n\equiv(1+X^{p^a})^u\bmod p$ is $u\bmod p$.
+The allowed odd index $j=p^a$ thus removes $p$ from the gcd. The lower
+divisibility already proved and the presence of $n$ show that the gcd is
+exactly $d_n$. This odd-binomial identity is classical
+\cite{Mendelsohn,Hong}.
+
+Finally divide the displayed finite set of dimensions by its gcd. Their
+residues generate the full group modulo any one generator $m$; in a
+finite group, a submonoid is a subgroup. For each residue choose a
+nonnegative sum representing it. Every integer at least the maximum of
+these representatives is one such sum plus a nonnegative multiple of $m$.
+Taking direct sums gives the last assertion.
+\end{proof}
+
+The gcd need not itself be attainable: $d_6=2$, but a representation of
+$\U(6)$ of dimension two is trivial on $\SU(6)$. Indeed a nonzero Lie
+algebra map from the simple $\mathfrak{su}(6)$ would be injective into
+$\mathfrak u(2)$, which is impossible by dimension. Connectedness then
+kills $-I_6\in\SU(6)$. In contrast, if $n$ is a power of two, copies of
+the defining representation attain every positive multiple of $d_n=n$.
+Greatest common divisors of representation dimensions for prescribed
+central characters also occur in the theory of Tits algebras
+\cite[Introduction]{Merkurjev}; here the central condition is only the specified sign.
+
+\subsection{The determinant embedding}
+
+For every $n$ there is an injective group homomorphism
+\begin{equation}\label{eq:embedding}
+\iota_n:\U(n)\longrightarrow\SU(n+1),\qquad
+A\longmapsto\diag(A,(\det A)^{-1}).
+\end{equation}
+It sends
+\begin{equation}
+-I_n\longmapsto\diag(-I_n,(-1)^n).
+\end{equation}
+Therefore it is compatible with generalized spin quotients precisely when
+$n$ is odd. In particular
+\begin{equation}
+\iota_4(-I_4)=\diag(-I_4,1)\ne-I_5.
+\end{equation}
+Twisting the added one-dimensional summand by any character cannot repair
+an even-to-odd map, since every character of $\U(2r)$ is even on $-I_{2r}$.
+
+\subsection{Compatible odd-to-even stabilization}
+
+\begin{theorem}\label{thm:stabilize}
+Let $n=2r+1$. Extension along $\iota_n$ gives a $G_{m,n+1}$ structure
+$P'$ whose descended determinant line is canonically trivial. For the
+connection induced from $P$,
+\begin{align}
+F'&=\diag(F,-f),\qquad \Tr F'=0,\label{eq:stabcurv}\\
+\W'&\simeq\W\oplus(S_L^c\otimes L^{-1}),\label{eq:stabW}\\
+\D_{P'}&=\D_P\oplus\D_{S_L^c\otimes L^{-1}}.\label{eq:stabD}
+\end{align}
+If $M$ is closed and even-dimensional, then
+\begin{equation}\label{eq:stabindex}
+\ind\D_{P'}^+-\ind\D_P^+
+=\int_M\bigl[\Ahat(TM)e^{-c_1(L)/2}\bigr]_{\dim M}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+The embedding takes values in $\SU(n+1)$, so the target determinant
+character is identically one. Differentiating the last block
+$(\det A)^{-1}$ gives the connection $-a$ and curvature $-f$.
+The defining target representation restricted to the source splits as
+$\C^n\oplus\det^{-1}$. Its spinorial second summand acts by
+$\rho_\Delta(s)(\det u)^{-1}$, equal to the spin-c representation
+$\rho_\Delta(s)\det u$ tensored with $(\det u)^{-2}$. This proves
+\eqref{eq:stabW}. The induced connection preserves the two summands, giving
+\eqref{eq:stabD}. The spin-c index formula on the second summand gives
+$\Ahat e^{c_1(L)/2}\ch(L^{-1})=\Ahat e^{-c_1(L)/2}$.
+\end{proof}
+
+The target obstruction still equals $w_2(TM)$. Hence a nonzero obstruction
+carried by the odd-rank determinant becomes a nonabelian obstruction with
+trivial determinant after stabilization. This transfer follows from a
+specified group map and connection. An arbitrary connection on $P'$ need
+not preserve the splitting \eqref{eq:stabW}; a reverse reduction requires
+the corresponding reduction of its structure group.
+
+Another always-compatible map is $A\mapsto\diag(A,A)$ into $\U(2n)$.
+Thus even rank can be increased compatibly; adding a single character
+summand is the specific obstruction addressed above.
+
+\subsection{The inverse question for a fixed even-rank background}
+
+The preceding obstruction concerns homomorphisms of groups. A different
+question is whether one particular even-rank bundle comes from an odd
+one. A reduction of its structure group gives such a preimage and need
+not be canonical.
+
+\begin{theorem}[Reverse reductions in four dimensions]\label{thm:reverse}
+Let $M$ be a closed oriented smooth four-manifold and let $P$ be a
+$G_{4,N}$ structure, $N=2q\ge2$. Choose a unitary trivialization of its
+descended determinant. Choose an auxiliary spin-c structure $\mathfrak t$
+with determinant $K$, and put $k=c_1(K)$. There is an ordinary Hermitian
+bundle $B$ of rank $N$, with $\det B\simeq K^{-q}$, such that embedded
+reductions along $\iota_{N-1}$ in this determinant trivialization are
+precisely the sections of $\mathbb P(B)$ (the bundle of complex lines).
+For a prescribed line bundle $T$, $t=c_1(T)$, a line of this isomorphism
+type occurs
+\begin{equation}\label{eq:reversecondition}
+\begin{cases}
+\text{always},&N\ge4,\\
+\text{if and only if }c_2(B)-t\,c_1(B)+t^2=0\text{ in }H^4(M;\Z),&N=2 .
+\end{cases}
+\end{equation}
+The odd-rank source determinant and the change of the Dirac index are
+\begin{equation}\label{eq:reversedelta}
+L_{\rm src}\simeq K^{-1}\otimes T^{-2},\qquad
+I_N-I_{N-1}(T)=
+\frac{\langle (k+2t)^2,[M]\rangle-\sigma(M)}8 .
+\end{equation}
+\end{theorem}
+\begin{proof}
+The chosen determinant section first reduces the group to
+$(\Spin(4)\times\SU(N))/\{\pm(1,I_N)\}$, with the diagonal signs.
+The image of $G_{4,N-1}$ there is the stabilizer of the last complex
+line: the unitary block is exactly
+$S(\U(N-1)\times\U(1))$. The homogeneous fiber is therefore
+$\CP^{N-1}$. The standard section--reduction correspondence follows by
+taking, over each point, the frames carrying the last coordinate line
+to the value of the section.
+
+Choose on a good cover representatives $[s_{ij},u_{ij}]$ for the reduced
+target and $[s_{ij},z_{ij}]$ for $\mathfrak t$ with the same tangent
+lifts. Such an auxiliary structure exists on an oriented closed smooth
+four-manifold \cite[Sec.~2]{TeichnerVogt}. The two scalar triple signs
+coincide, so $B_{ij}=z_{ij}^{-1}u_{ij}$ are honest transitions. Since
+$\det u_{ij}=1$, $\det B_{ij}=(z_{ij}^2)^{-q}$.
+The projective actions of $B_{ij}$ and $u_{ij}$ agree, proving the
+description of the fiber bundle. This use of an auxiliary spin-c
+structure is familiar in rank two \cite[Props.~1.1.10--11]{Teleman}.
+
+A bundle map $T\longrightarrow B$ is injective on every fiber exactly
+when the corresponding section of $B\otimes T^{-1}$ never vanishes.
+A generic transverse section has empty zero set when its real rank
+$2N$ exceeds four. At $N=2$ the unit sphere fiber is $S^3$:
+the first possible obstruction lies in degree four and is the Euler
+class; higher obstructions vanish by dimension. Complex orientation
+identifies it with $c_2(B\otimes T^{-1})$. Multiplying the two shifted
+Chern roots gives \eqref{eq:reversecondition}. This also exhibits a
+failure case: on spin $S^4$ the $\SU(2)$ bundle clutched by a generator
+of $\pi_3(\SU(2))$ has $c_2=\pm1$ on the fundamental class, while every
+line bundle is trivial. Its projective bundle has no section.
+
+Finally take unitary frames adapted to $T$, with line transitions
+$\tau_{ij}$. The last block of $u_{ij}$ is $z_{ij}\tau_{ij}$.
+Its complement has determinant $(z_{ij}\tau_{ij})^{-1}$.
+Squaring gives the first formula in \eqref{eq:reversedelta}. In the
+spinor representation the separated line contributes $S^c_{\mathfrak t}
+\otimes T$. Its spin-c index has density
+$\widehat A\,e^{k/2+t}$; taking degree four gives the second formula.
+The index only uses the bundles, even if the original connection does
+not preserve a splitting. Changing $\mathfrak t$ by a line $R$ twists
+both $B$ and $T$ by $R^{-1}$ and $K$ by $R^2$, so the result is
+independent of the auxiliary choice.
+\end{proof}
+
+A nontrivial target determinant precludes this particular stabilization,
+since $\iota_{N-1}$ takes values in $\SU(N)$.
+For the given connection to be induced from the odd subgroup, the
+chosen determinant section and the chosen projective line must both be
+parallel. These conditions are sufficient because a unitary connection
+preserving a line also preserves its orthogonal complement. A topologically
+trivial determinant need not have its chosen section parallel; even a
+flat determinant can have nontrivial holonomy. For $N\ge4$ all twists
+in \eqref{eq:reversedelta} occur topologically, without any promise of
+a parallel line for a fixed connection.
+
+\section{Global connections, curvature, and the Dirac square}\label{sec:dirac}
+
+\subsection{The coupled connection}
+
+The Lie algebra of $G_{m,n}$ is $\mathfrak{spin}(m)\oplus\mathfrak u(n)$.
+The covering \eqref{eq:seq3} has discrete kernel, so a Levi--Civita
+connection together with a connection on $Q$ pulls back to a connection
+on a fixed lift $P$. Locally the induced connection on $\W$ is
+\begin{equation}
+\nabla^\W=\dd+\frac14\sum_{a,b}\omega_{ab}\cl(e^a)\cl(e^b)+A.
+\end{equation}
+Transition signs are locally constant and contribute no additional local
+one-form. Thus these expressions glue.
+
+The Dirac operator is
+\begin{equation}\label{eq:Dirac}
+\D_A=\sum_a\cl(e^a)\nabla^\W_{e_a}.
+\end{equation}
+Its principal symbol in the usual analytic convention is
+$i\cl(\xi)$, whose square is $|\xi|^2I$. Hence $\D_A$ is elliptic.
+On closed $M$ it is formally self-adjoint and has a self-adjoint closure
+with domain $H^1(M,\W)$, discrete real spectrum, and finite-dimensional
+eigenspaces.
+
+\subsection{What curvature is global}
+
+Although the defining local unitary factor may not be an ordinary bundle,
+conjugation by $u_{ij}$ defines a genuine adjoint bundle because $-I_n$
+acts trivially by conjugation. Its curvature $F$ transforms by conjugation.
+Consequently
+\begin{equation}\label{eq:split}
+f=\Tr F,\qquad F_0=F-\frac fn I_n,\qquad F_L=k_n f
+\end{equation}
+are global scalar or adjoint-valued forms of the indicated types. In particular
+\begin{equation}\label{eq:globalsplit}
+F=F_0+\frac{1}{nk_n}F_LI_n.
+\end{equation}
+The term $F_0$ is not generally the curvature of an honest $\SU(n)$ bundle;
+the adjoint-valued statement is the one required in the operator formula.
+
+\subsection{Derivation of the Weitzenb\"ock formula}
+
+For an endomorphism-valued two-form $\Omega$, define
+\begin{equation}\label{eq:c2}
+\cl(\Omega)=\sum_{a<b}\cl(e^a)\cl(e^b)\Omega(e_a,e_b)
+=\frac12\sum_{a,b}\cl(e^a)\cl(e^b)\Omega_{ab}.
+\end{equation}
+At a point choose a normal orthonormal frame. The diagonal terms in the
+square of \eqref{eq:Dirac} give the connection Laplacian, while pairing the
+off-diagonal terms gives
+\begin{equation}
+\D_A^2=\nabla^{\W *}\nabla^\W+
+\frac12\sum_{a,b}\cl(e^a)\cl(e^b)R^\W_{ab}.
+\end{equation}
+The curvature of the spin factor is
+$\frac14\sum_{c,d}R_{ab cd}\cl(e^c)\cl(e^d)$, where
+$R_{ab cd}=\langle R(e_a,e_b)e_c,e_d\rangle$ and a positively curved
+unit sphere has $R_{ab ba}=1$ for $a\ne b$. In its contraction
+\[
+\frac18\sum_{a,b,c,d}R_{ab cd}\cl(e^a)\cl(e^b)\cl(e^c)\cl(e^d),
+\]
+the four-distinct-index part vanishes by the first Bianchi identity.
+Terms reducing to Clifford degree two cancel because the Ricci tensor
+is symmetric. The degree-zero part is
+$\frac14\sum_{a,b}R_{ab ba}=\Scal/4$.
+The remaining curvature is $F$. Therefore
+\begin{equation}\label{eq:LW}
+\boxed{\D_A^2=\nabla^{\W *}\nabla^\W+\frac{\Scal}{4}
++\cl(F_0)+\frac{1}{nk_n}\cl(F_L)I.}
+\end{equation}
+This is the usual twisted Lichnerowicz formula
+\cite[equation (2.7)]{Ponge}, written entirely with the
+descended fields. The coefficient depends on the explicit convention
+\eqref{eq:c2}; no further factor of two is absorbed in $\cl$.
+
+\subsection{A conditional spectral estimate}
+
+The curvature endomorphism in \eqref{eq:LW} is self-adjoint. Set
+\begin{equation}
+v_*=\inf_{x\in M}\left\{
+\frac{\Scal(x)}4-\|\cl(F_0)(x)\|_{\mathrm{op}}
+-\frac1{nk_n}\|\cl(F_L)(x)\|_{\mathrm{op}}\right\}.
+\end{equation}
+Integration of \eqref{eq:LW} gives
+\begin{equation}\label{eq:bound}
+\|\D_A\psi\|_{L^2}^2\geq v_*\|\psi\|_{L^2}^2.
+\end{equation}
+If $v_*>0$, there are no zero modes and every eigenvalue obeys
+$|\lambda|\geq\sqrt{v_*}$. A nonzero index therefore prevents this strict
+positivity condition from holding. The converse is false: failure of the
+bound does not itself produce a zero mode.
+
+This is a spectral statement for a specified geometric operator. Relating
+its eigenvalues to physical energies requires a specified Hamiltonian or
+field theory. In particular the quotient alone supplies no uniform mass scale.
+
+\section{Flux and characteristic forms}\label{sec:forms}
+
+\subsection{Flux periods and their precise meaning}
+
+For an integral two-cycle $\Sigma$, \eqref{eq:split} gives
+\begin{equation}\label{eq:flux}
+\frac{i}{2\pi}\int_\Sigma\frac fn
+=\frac1{nk_n}\langle c_1(L),[\Sigma]\rangle.
+\end{equation}
+Thus central-curvature periods belong to the indicated rational lattice.
+For a fixed bundle, only its actual Chern-class evaluations occur. This
+does not assert that every lattice point is realizable in every geometry.
+For odd $n$ their numerator also satisfies
+\begin{equation}
+\langle c_1(L),[\Sigma]\rangle\bmod2
+=\langle w_2(TM),[\Sigma]\bmod2\rangle.
+\end{equation}
+The equality of characteristic classes is stronger than equality of these
+periods, since integral cycles and differential forms can miss torsion data.
+
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+Rank $n$ & $k_n$ & character & central coefficient & quadratic coefficient\\
+\midrule
+1 & 2 & $\det^2$ & $1/2$ & $1/4$\\
+4 & 1 & $\det$   & $1/4$ & $1/4$\\
+5 & 2 & $\det^2$ & $1/10$ & $1/20$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last column is $1/(nk_n^2)$ in the unnormalized trace quadratic form.
+These are determinant normalization coefficients; no electromagnetic charge
+normalization has been specified.
+
+\subsection{Quadratic and cubic identities}
+
+The scalar two-form $f$ commutes with $F_0$: moving it past a two-form
+has graded sign $+1$ and its matrix coefficient is scalar. General
+matrix-valued two-forms need not commute. Expansion gives
+\begin{align}
+\Tr F^2&=\Tr F_0^2+\frac1n f^2
+=\Tr F_0^2+\frac1{nk_n^2}F_L^2,\label{eq:quadratic}\\
+\Tr F^3&=\Tr F_0^3+\frac3n f\,\Tr F_0^2+\frac1{n^2}f^3 \notag\\
+&=\Tr F_0^3+\frac3{nk_n}F_L\,\Tr F_0^2
++\frac1{n^2k_n^3}F_L^3.\label{eq:cubic}
+\end{align}
+For example the term linear in $F_0$ in the cubic expansion has zero trace,
+and the scalar cubic term has trace
+$n(f/n)^3=f^3/n^2$. This accounts for every term.
+
+The normalized relative Chern character
+\begin{equation}\label{eq:relch}
+\ch_{\mathrm{rel}}(P,A)=\Tr e^X
+\end{equation}
+is a global closed invariant form, even when there is no ordinary
+defining rank-$n$ bundle. Its de Rham class is connection-independent by the
+usual Chern--Weil transgression. It is not asserted to be the Chern character
+of an ordinary rank-$n$ bundle in even rank.
+
+\subsection{Positive gauge quadratic form}
+
+For skew-Hermitian curvature the positive trace norm uses $-\Tr$:
+\begin{equation}\label{eq:YMsplit}
+-\Tr(F\wedge *F)=-\Tr(F_0\wedge *F_0)
+-\frac1{nk_n^2}F_L\wedge *F_L.
+\end{equation}
+The cross terms vanish since $\Tr F_0=0$. Equivalently write
+$F_L=iB_L$ with $B_L$ real, so the second term is
+$B_L\wedge *B_L/(nk_n^2)$.
+
+One may choose the action
+$S_{\mathrm{YM}}=-\frac1{2\gYM^2}\int\Tr(F\wedge *F)$.
+Its central coefficient is then $1/(2\gYM^2nk_n^2)$. The most general positive
+invariant quadratic form on $\mathfrak u(n)$ for $n\geq2$ has independent
+weights on its simple and central ideals. The quotient imposes no equality
+of their physical coupling constants. For variations within a fixed bundle,
+the one-trace action gives
+\[
+d_A^*F_0=0,\qquad d^*F_L=0
+\]
+in the absence of matter sources. To see this, integrate
+$-\int\Tr(d_A\dot A\wedge *F)/\gYM^2$ by parts and vary the traceless and
+scalar parts independently. This variational model is an explicit choice;
+the lifting equation does not select a kinetic functional.
+
+\section{Index, integrality, and local chiral anomaly}\label{sec:index}
+
+\subsection{The index density}
+
+For closed even-dimensional $M$, the generalized Clifford module has local
+twisting factor $\C^n$ and a global Dirac operator. The local index theorem
+in Clifford-module form gives \cite{AtiyahSinger,Ponge}
+\begin{equation}\label{eq:index}
+\ind\D_A^+=\int_M[\Ahat(TM)\Tr e^X]_{\dim M}.
+\end{equation}
+This is the ordinary analytic index of an honest operator on $\W^\pm$.
+The locally defined factor and its spin factor have matching transition
+signs; invariant curvature polynomials are therefore the global relative
+twisting forms in the formula. The local heat-kernel argument applies
+on each spin trivialization and patches by these invariances; see
+\cite[Theorem 2.2 and its following Clifford-bundle remark]{Ponge}.
+No global spin structure or separate defining bundle is assumed.
+In odd rank there is also a direct check:
+\begin{equation}\label{eq:indexodd}
+\Tr e^X=e^{x/2}\ch(E),
+\end{equation}
+by \eqref{eq:Econnection}. Thus \eqref{eq:index} becomes the usual
+spin-c index formula for $S_L^c\otimes E$.
+
+In dimension four, expanding
+$\Ahat=1-p_1(TM)/24+\cdots$ and the exponential gives
+\begin{equation}\label{eq:index4}
+\ind\D_A^+
+=\int_M\left\{\frac12\Tr X_0^2+
+\frac{x^2}{2nk_n^2}-\frac n{24}p_1(TM)\right\}.
+\end{equation}
+Although the three individual integrals can be fractional, their sum is
+an integer. Moreover
+$\dim\ker\D_A\geq|\ind\D_A^+|$.
+Under smooth changes of the metric and compatible connection, the index
+is constant; individual zero modes can appear or disappear in opposite
+chirality pairs.
+
+\subsection{An ordinary Chern-class formula in odd rank}
+
+\begin{proposition}\label{prop:oddindex}
+On a closed oriented four-manifold, for odd $n$, let $c=c_1(L)$ and let
+$E$ be the canonical bundle. Then
+\begin{equation}\label{eq:oddindex}
+\ind\D_A^+
+=\left\langle
+\frac{n^2-3n+3}{8}\,c^2-c_2(E)-\frac n{24}p_1(TM),[M]\right\rangle.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Write $n=2r+1$. The determinant relation gives $c_1(E)=-rc$.
+The degree-four part of $e^{c/2}\ch(E)$ is
+\[
+\frac n8c^2+\frac c2c_1(E)+\frac12c_1(E)^2-c_2(E)
+=\left(\frac n8-\frac r2+\frac{r^2}2\right)c^2-c_2(E).
+\]
+Substituting $r=(n-1)/2$ makes the coefficient
+$(n^2-3n+3)/8$. Multiplication by $\Ahat$ gives the result.
+\end{proof}
+
+For $n=5$, the signature theorem $\langle p_1,[M]\rangle=3\sigma(M)$
+reduces the formula to
+\begin{equation}
+\ind\D_A^+=\frac{13\langle c^2,[M]\rangle-5\sigma(M)}8
+-\langle c_2(E),[M]\rangle .
+\end{equation}
+This is a computable bridge from the odd-rank determinant constraint to
+fermionic chirality.
+
+
+\subsection{An integral form and the criterion for index preservation}
+
+On a closed oriented four-manifold put
+$C=\langle c^2,[M]\rangle$ and $\sigma=\sigma(M)$. The induced spin-c
+operator has integral index
+\begin{equation}\label{eq:spinindex}
+J_L:=\ind\D_{S_L^c}^+=\frac{C-\sigma}{8}\in\Z.
+\end{equation}
+Using $n=2r+1$, equation~\eqref{eq:oddindex} can be regrouped as
+\begin{equation}\label{eq:integralindex}
+I:=\ind\D_A^+
+=nJ_L+\frac{r(r-1)}2 C-\langle c_2(E),[M]\rangle.
+\end{equation}
+Indeed the coefficient of $C$ on the right is
+$n/8+r(r-1)/2=(n^2-3n+3)/8$, while its signature term is
+$-n\sigma/8$. This form displays integrality term by term.
+
+\begin{corollary}\label{cor:indexpreservation}
+For compatible odd-to-even stabilization on a closed oriented
+four-manifold,
+\begin{equation}\label{eq:stabcriterion}
+\ind\D_{P'}^+-\ind\D_P^+=J_L.
+\end{equation}
+Consequently the index is preserved if and only if $C=\sigma$.
+\end{corollary}
+\begin{proof}
+The extra summand has density $\Ahat e^{-c/2}$. Its degree-four part
+is $c^2/8-p_1/24$, equal to that of $\Ahat e^{c/2}$.
+The signature theorem gives the stated difference.
+\end{proof}
+
+Neither index preservation nor kernel preservation is automatic. On
+$\CP^2$, choose the canonical spin-c determinant $L=H^3$ and
+$E=H^{-3r}\oplus\underline{\C}^{\,2r}$. Then $C=9$, $\sigma=1$,
+and stabilization increases the index by one. In contrast, on a flat
+four-torus with the periodic spin structure and $L$ trivial, $J_L=0$.
+Choose trivial $E$ and the flat connection. The added spinor is an ordinary
+periodic spinor and has two constant zero modes in each chirality.
+The total kernel therefore grows by four while the index is unchanged.
+
+\paragraph{When does the full kernel survive?}
+In four Euclidean dimensions charge conjugation on the spin module
+is an antiunitary $J$ commuting with real Clifford vectors and preserving
+chirality \cite[Sec.~8.2]{Hamilton}. For an explicit realization take
+the four Clifford matrices specified in Appendix~\ref{app:computation}:
+$Jv=\cl_1\cl_3\bar v$ gives $J^2=-1$ and
+$J\cl_j=\cl_j J$. It conjugates a scalar phase to its inverse.
+It therefore intertwines the spin-c Dirac operator of determinant $L$
+with its conjugate on $S_L^c\otimes L^{-1}$, with the induced conjugate
+connection. By \eqref{eq:stabD}, in each chirality,
+\[
+\dim\ker\D_{P'}^\pm-\dim\ker\D_P^\pm=\dim\ker\D_{S_L^c}^\pm .
+\]
+Thus the induced stabilization preserves both kernels exactly when this
+spin-c operator is invertible. Conjugation here maps between the two
+bundles; it implies no automatic doubling at a fixed nonreal determinant.
+
+\subsection{The index as a gauge-action bound}
+
+For any rank on a closed oriented four-manifold, let
+$Q(P)=-\int_M\Tr(F\wedge F)$ and use the trace action with $\gYM^2>0$.
+Then
+\begin{equation}\label{eq:chargeindex}
+\frac{Q(P)}{8\pi^2}=I+\frac{n\sigma}{8},
+\qquad I=\ind\D_A^+.
+\end{equation}
+In particular the left side lies in the affine lattice
+$\Z+n\sigma/8$; it need not be integral by itself.
+
+\begin{proposition}\label{prop:actionindex}
+For the declared trace action,
+\begin{equation}\label{eq:actionindex}
+S_{\mathrm{YM}}(A)\geq
+\frac{4\pi^2}{\gYM^2}\left|I+\frac{n\sigma}{8}\right|.
+\end{equation}
+If $Q(P)>0$, equality holds precisely at self-dual connections; if
+$Q(P)<0$, at anti-self-dual connections. If $Q(P)=0$, equality requires
+$F=0$.
+\end{proposition}
+\begin{proof}
+Since $F=-2\pi iX$, $Q(P)=4\pi^2\int\Tr X^2$. The index formula
+is $I=\frac12\int\Tr X^2-n\sigma/8$, proving
+\eqref{eq:chargeindex}. With $a=\|F^+\|^2$ and $b=\|F^-\|^2$,
+the action is $(a+b)/(2\gYM^2)$ and $Q(P)=a-b$.
+The inequality $a+b\geq|a-b|$, including its equality conditions,
+proves the result.
+\end{proof}
+This bound uses the specified quadratic form and does not fix a physical
+coupling constant. It joins the analytic index to a gauge-action minimum
+without assuming a separate defining unitary bundle.
+
+\subsection{The normalized six-form}
+
+For a single positive-chirality fermion in four dimensions, use the
+standard index-polynomial convention
+\begin{equation}\label{eq:I6}
+I_6=[\Ahat(TM)\Tr e^X]_6
+=\frac16\Tr X^3-\frac1{24}p_1(TM)\Tr X.
+\end{equation}
+An overall sign reverses with chirality. As usual, this is a universal
+six-form for descent or for a family/extension of background fields;
+it is not a nonzero six-form integrated directly on a four-manifold.
+The relation to perturbative anomalies is the descent construction in
+\cite[Section 11.3, equations (11.25)--(11.29)]{Bilal}. That source's
+effective-action polynomial includes an overall $2\pi$ and writes
+$\ch(-F)$ with its own chirality convention. Here $I_6$ is defined by
+\eqref{eq:I6}; an effective-action variation requires an explicit
+conversion of those conventions. Substituting \eqref{eq:cubic} gives
+the identity
+\begin{equation}\label{eq:anomalysplit}
+I_6=\frac16\Tr X_0^3+\frac{x}{2nk_n}\Tr X_0^2
++\frac{x^3}{6n^2k_n^3}-\frac{p_1(TM)x}{24k_n}.
+\end{equation}
+In rank five the coefficients of the last three displayed structures are
+$1/20$, $1/1200$, and $-1/48$, respectively.
+
+These coefficients organize the local anomaly; they do not cancel it.
+For example the pure central cubic coefficient is nonzero for a single
+defining chiral multiplet. A vectorlike Dirac pair in the same unitary
+representation has opposite local anomaly polynomials for its two
+chiralities, so their sum vanishes. Global anomaly questions are not
+settled by the polynomial.
+
+
+\subsection{Stabilization need not preserve the local anomaly}
+
+For odd $n$, the induced curvature has normalized form
+$X'=\diag(X,-x/2)$ and $\Tr X'=0$. Consequently, after pullback to
+the source background,
+\begin{align}
+I'_6&=\frac16\left(\Tr X^3-\frac{x^3}{8}\right),\\
+I'_6-I_6&=\frac{p_1(TM)x-x^3}{48}
+=\left[\Ahat(TM)e^{-x/2}\right]_6.\label{eq:anomalydifference}
+\end{align}
+The last equality also follows from the extra spinor $S_L^c\otimes L^{-1}$.
+Thus stabilization removes the mixed trace term from the target expression
+but changes the pure gauge term. Preservation of an index in a particular
+four-dimensional example does not imply preservation or cancellation
+of this universal degree-six polynomial.
+At $n=1$, $X= x/2$ and the stabilized curvature is
+$\diag(x/2,-x/2)$, so $I_6'=0$ identically after pullback.
+Its four-dimensional index change $J_L$ need not vanish. This
+local polynomial cancellation does not address a possible global anomaly.
+
+\section{Worked non-spin examples on the projective plane}\label{sec:CP}
+
+Let $M=\CP^2$ with its complex orientation, Fubini--Study metric, and
+$H=\cO(1)$. Put $h=c_1(H)$, with $\int_{\CP^2}h^2=1$.
+The Euler sequence gives
+\[
+c(T\CP^2)=(1+h)^3,\quad c_1(T)=3h,\quad c_2(T)=3h^2.
+\]
+It follows that $w_2(T)=h\bmod2$, $p_1(T)=c_1(T)^2-2c_2(T)=3h^2$,
+and $\CP^2$ is not spin.
+
+\subsection{A family with exact zero-mode counts}
+
+The canonical complex spin-c structure has determinant $H^3$ and spinors
+$\Lambda^{0,*}T^*M$. Twisting it by $H^{-1}$ yields a spin-c structure
+with determinant $H$ and spinors
+\begin{equation}
+S_H^c=\Lambda^{0,*}T^*M\otimes H^{-1}.
+\end{equation}
+For $n=2r+1$, choose
+\begin{equation}\label{eq:CPbundle}
+L=H,\qquad E=H^{-r}\oplus\underline{\C}^{\,2r},
+\qquad \det E=H^{-r}.
+\end{equation}
+With the displayed determinant identification this defines a $G_{4,n}$
+structure by \eqref{eq:fiberiso}. Its spinor bundle is
+\begin{equation}\label{eq:CPspinor}
+\W=\Lambda^{0,*}T^*M\otimes
+\left(H^{-r-1}\oplus(H^{-1})^{\oplus2r}\right).
+\end{equation}
+Use the direct-sum Chern connection. On a K\"ahler manifold the coupled
+spin-c Dirac operator is
+$\sqrt2(\bar\partial+\bar\partial^*)$. To see the normalization, in a
+unitary frame Clifford multiplication is the creation-minus-annihilation
+action with factor $\sqrt2$; contraction with the Chern connection
+gives the two displayed Dolbeault terms. Since $\bar\partial^2=0$,
+\[
+\|\D\psi\|^2
+=2\bigl(\|\bar\partial\psi\|^2+\|\bar\partial^*\psi\|^2\bigr).
+\]
+Thus the kernel consists exactly of Dolbeault harmonic forms with these
+coefficients. Compact elliptic Hodge theory identifies it with cohomology;
+positive chirality is even Dolbeault degree.
+
+\begin{theorem}\label{thm:CPzero}
+For $r\geq0$ (odd $n\geq1$), the background \eqref{eq:CPbundle} satisfies
+\begin{equation}
+\dim\ker\D_A^+=\frac{r(r-1)}2=\frac{(n-1)(n-3)}8,\qquad
+\dim\ker\D_A^-=0.
+\end{equation}
+Its determinant-square line is $H$ and its central-curvature period on
+$\CP^1$ is $1/(2n)$. In particular rank five has one positive zero mode
+and central period $1/10$.
+\end{theorem}
+\begin{proof}
+For $\CP^2$, $H^{0,1}(\cO(k))=0$ for every integer $k$.
+Negative-degree line bundles have no holomorphic sections.
+Serre duality, using $K=\cO(-3)$, gives
+\[
+H^{0,2}(\cO(-r-1))\simeq H^{0,0}(\cO(r-2))^*.
+\]
+For $r\geq2$ the latter space consists of homogeneous polynomials of degree
+$r-2$ in three variables and has dimension
+$\binom r2=r(r-1)/2$. For $r=0$ and $r=1$ it vanishes.
+All cohomology of $\cO(-1)$ vanishes. The only degree that can survive is two,
+which belongs to positive spin-c chirality. Finally $c_1(L)=h$, so
+\eqref{eq:flux} gives $1/(2n)$ on the projective line.
+\end{proof}
+
+Appendix~\ref{app:cohomology} supplies a \v{C}ech computation
+of the line-bundle cohomology used in the proof. The assertions also follow
+from the hyperplane sequence
+$0\to\cO(k-1)\to\cO(k)\to\cO_{\CP^1}(k)\to0$,
+the polynomial count for $k\geq0$, and Serre duality; these imply the
+vanishing of the middle cohomology for every $k$.
+At $n=1$ the example is simply $S_H^c$, whose coefficient bundle
+$\cO(-1)$ is acyclic. Thus the same count, zero, is proved at this
+endpoint as well.
+
+The index formula checks the same count independently. Since $c=h$ and
+$c_2(E)=0$, \eqref{eq:oddindex} gives
+\[
+\frac{n^2-3n+3}{8}-\frac n8
+=\frac{(n-1)(n-3)}8.
+\]
+In rank five the nonzero index persists under arbitrary smooth metric and
+compatible connection changes on this fixed structure, whereas the index alone does not determine the exact kernel dimension.
+
+\subsection{A self-dual Yang--Mills minimum with these zero modes}
+
+Normalize the Fubini--Study K\"ahler form $\omega$ by $[\omega]=h$ and
+$\int_M\omega^2=1$. The Chern connection on $H$ has normalized curvature
+$iF_H/(2\pi)=\omega$. Equations~\eqref{eq:Econnection} and
+\eqref{eq:CPbundle} give
+\begin{equation}\label{eq:CPcurvature}
+X=\frac{iF}{2\pi}
+=\diag\left(\frac12-r,\frac12,\ldots,\frac12\right)\omega,
+\qquad \Tr X=\frac12\omega.
+\end{equation}
+There are $2r$ copies of the last entry. On a K\"ahler surface with the
+complex orientation, $*\omega=\omega$. Thus $*F=F$; the Bianchi identity
+$d_AF=0$ gives $d_A^*F=0$. The background is a Yang--Mills critical point
+for the trace action of Section~\ref{sec:forms}.
+
+In fact it is an absolute minimum within the fixed bundle. With the
+positive norm $\|F\|^2=-\int\Tr(F\wedge *F)$ and $F^\pm=(F\pm *F)/2$,
+\begin{equation}
+S_{\mathrm{YM}}(A)
+=\frac{Q(P)}{2\gYM^2}+\frac1{\gYM^2}\|F^-\|^2,\qquad
+Q(P)=-\int_M\Tr(F\wedge F).
+\end{equation}
+The characteristic number $Q(P)$ is constant under connection changes on
+this bundle, so equality in the lower bound holds at the displayed
+self-dual connection. For a variation $A_t=A+t a$,
+\begin{equation}\label{eq:YMhessian}
+\left.\frac{\dd^2}{\dd t^2}S_{\mathrm{YM}}(A_t)\right|_{t=0}
+=\frac2{\gYM^2}\|(d_Aa)^-\|^2\geq0.
+\end{equation}
+This follows by expanding $F_t^-=t(d_Aa)^-+t^2(a\wedge a)^-$.
+Gauge directions and possible moduli give zero directions; strict
+minimality is not claimed.
+
+The action is explicit:
+\begin{equation}
+\int_M\Tr X^2
+=\left(r-\frac12\right)^2+\frac{2r}{4}
+=\frac{n^2-3n+3}{4},\qquad
+S_{\mathrm{YM}}=\frac{\pi^2}{2\gYM^2}(n^2-3n+3).
+\end{equation}
+At rank five, the trace action is $13\pi^2/(2\gYM^2)$ and the coupled
+linear Dirac operator has the single zero mode computed above. The action
+uses the declared coupling convention; its value is not a parameter-free
+prediction. This is a pure gauge minimizing background with a specified
+fermion operator.
+
+\subsection{Rank-six stabilization of the rank-five zero mode}
+
+Apply Theorem~\ref{thm:stabilize} to the rank-five example. The added summand is
+$S_H^c\otimes H^{-1}=\Lambda^{0,*}\otimes H^{-2}$, whose Dolbeault
+cohomology vanishes. The induced rank-six operator therefore still has exactly
+one positive zero mode. Its determinant line is trivial and its gauge
+curvature is traceless, yet its matched obstruction remains
+$w_2(T\CP^2)\ne0$.
+The added normalized curvature is $-\omega/2$, so the induced rank-six
+connection is again self-dual. Its trace action is $7\pi^2/\gYM^2$ in the
+same convention and it satisfies the same nonnegative Hessian formula.
+
+This extends to every member of the family with odd $n\geq1$.
+The added bundle is always $\Lambda^{0,*}\otimes H^{-2}$, so its
+kernel vanishes and the induced rank-$(n+1)$ kernel equals the rank-$n$
+kernel in each chirality. The new connection is self-dual, with
+\begin{equation}
+S'_{\mathrm{YM}}=\frac{\pi^2}{2\gYM^2}(n^2-3n+4).
+\end{equation}
+Equivalently, the added four-dimensional index is
+$\int(h^2/8-p_1/24)=0$, although the universal anomaly change
+\eqref{eq:anomalydifference} is generally nonzero.
+
+
+This gives an explicit upper-rank realization of the same protected index
+with the obstruction moved into the traceless sector. There is no limiting
+argument or identification of different principal groups in this statement:
+the extension map and induced connection specify the construction.
+
+\paragraph{One target and its odd-rank preimages.}
+In the stabilized rank-six example choose the auxiliary spin-c determinant
+$K=H$. The ordinary bundle in Theorem~\ref{thm:reverse} is
+$B=H^{-2}\oplus\underline{\C}^{\,4}\oplus H^{-1}$ and $I_6=1$.
+Every $T=H^j$, $j\in\Z$, embeds smoothly in $B$, and
+\begin{equation}\label{eq:preimagesCP}
+I_5(j)=1-\frac{(1+2j)^2-1}{8}=1-\frac{j(j+1)}2 .
+\end{equation}
+The displayed connection makes only three line degrees parallel. Its
+curvature has three distinct scalar weights on those three blocks;
+a parallel line must lie in one eigenspace. The two one-dimensional
+blocks give one line each, and the flat trivial four-dimensional block
+gives all constant lines, parametrized by $\CP^3$. Thus the space of
+parallel lines is $\CP^3\sqcup\{\mathrm{pt}\}\sqcup\{\mathrm{pt}\}$,
+of degrees $0,-2,-1$, respectively. The original extension corresponds
+to $j=-1$. The other smooth reductions need not split this Dirac
+operator.
+
+\subsection{Even rank with trivial determinant and nonzero obstruction}
+\label{sec:evenexample}
+
+Let $V=H\oplus\underline{\C}$ and let $B$ be the oriented real rank-three
+bundle of traceless skew-Hermitian endomorphisms of $V$. Its structure group
+is $\SO(3)=\SU(2)/\{\pm I_2\}$. To compute its obstruction, choose
+unitary transitions $v_{ij}$ of $V$ and local square roots $z_{ij}$ of
+$\det v_{ij}$. Then
+$\widehat v_{ij}=z_{ij}^{-1}v_{ij}\in\SU(2)$ have triple products equal
+to the square-root obstruction of $H$. Thus
+\[
+w_2(B)=c_1(V)\bmod2=h\bmod2.
+\]
+Extend the oriented frame bundle of $B$ along $\SO(3)\to H_2$ induced
+by $\SU(2)\subset\U(2)$.
+The resulting $Q_2$ has $o_{Q_2}=h\bmod2$ and trivial descended
+determinant, so it matches the tangent obstruction. Repeating the defining
+$\SU(2)$ representation $r$ times produces a homomorphism
+$\SO(3)\to H_{2r}$: changing an $\SU(2)$ lift by $-I_2$ changes all blocks
+by $-I_{2r}$. The pulled-back covering is the nontrivial $\SU(2)$ cover.
+Hence each resulting even-rank structure has
+\[
+o_{Q_{2r}}=h\bmod2,\qquad c_1(L)=0.
+\]
+This proves concretely that the even-rank determinant can miss the entire
+spin obstruction.
+
+
+\section{Classical Dirac--Yang--Mills critical pairs}\label{sec:classicalpairs}
+
+A definite variational model connects the geometric zero modes to
+classical field equations. On a closed even-dimensional manifold, fix the
+metric and choose the real functional
+\begin{equation}\label{eq:DYMaction}
+\mathcal S(A,\psi)=
+-\frac1{2\gYM^2}\int_M\Tr(F\wedge *F)
++\operatorname{Re}\int_M\langle\psi,\D_A\psi\rangle\,dv_g.
+\end{equation}
+Here $\psi$ is a classical commuting section of the full graded bundle
+$\W$, and the Hermitian product is linear in its second entry. This
+is a chosen Euclidean classical model, not a definition of a quantum
+chiral fermion measure.
+
+\begin{proposition}\label{prop:criticalpairs}
+If $A$ is Yang--Mills and $\psi$ is a harmonic spinor of one chirality,
+then $(A,\psi)$ is a critical point of \eqref{eq:DYMaction} under
+arbitrary smooth connection and full-spinor variations at fixed metric.
+\end{proposition}
+\begin{proof}
+For variations $a$ and $\eta$, formal self-adjointness and
+$\D_{A+ta}=\D_A+t\cl(a)$ give
+\begin{align}
+\delta_\psi\mathcal S[\eta]
+&=2\operatorname{Re}\langle\eta,\D_A\psi\rangle_{L^2},\notag\\
+\delta_A\mathcal S[a]
+&=\gYM^{-2}\langle d_A^*F,a\rangle_{-\Tr,L^2}
++\operatorname{Re}\int_M\langle\psi,\cl(a)\psi\rangle\,dv_g.
+\label{eq:DYMvariation}
+\end{align}
+The gauge coefficients preserve chirality and Clifford one-forms
+reverse it. Thus $\cl(a)\psi$ has the opposite chirality to $\psi$.
+The chiral bundles are orthogonal, so
+$\langle\psi,\cl(a)\psi\rangle=0$ pointwise for every $a$.
+Both variations vanish under the hypotheses. Since the variations of
+$\psi$ were unrestricted, the full Dirac equation has been obtained;
+it was not lost by restricting the functional to chiral fields first.
+\end{proof}
+
+The vanishing-current mechanism for twisted spinors on spin manifolds
+is recorded in \cite[Corollary 5.3 and Remark 5.4]{Lindstrom}.
+The proof above uses only the global grading and gauge action on $\W$,
+so it applies to the generalized spin bundle even when no separate spin
+bundle exists.
+
+The projective-plane backgrounds therefore provide classical critical
+pairs with a complex vector space of spinors of dimension $r(r-1)/2$
+at each specified connection, before quotienting by gauge equivalence.
+At ranks five and six every complex multiple of the single harmonic
+mode gives such a pair. The spinor amplitude is free in this model.
+Their gauge components minimize the gauge action, but the full
+functional is not minimized. At fixed $A$, a normalized eigenspinor
+variation $\eta$ with eigenvalue $\lambda\ne0$ has second variation
+$2\lambda$. The grading pairs $\lambda$ with $-\lambda$, giving
+both signs. Nonzero-current solutions, gravitational backreaction,
+and quantum stability require additional analysis.
+
+\section{Internal unitary lifts and spinor weights}\label{sec:internal}
+
+\subsection{The square-root cover}
+
+View $\U(n)\subset\SO(2n)$ by realification. The preimage in $\Spin(2n)$
+is the double cover
+\begin{equation}\label{eq:tildeU}
+\widetilde{\U}(n)=\{(A,z)\in\U(n)\times\U(1):z^2=\det A\}.
+\end{equation}
+One way to verify this identification is to take the determinant generator
+of $\pi_1(\U(n))$: rotation of a single complex coordinate through $2\pi$
+changes the spin lift by $-1$. For $n\geq2$ its image generates
+$\pi_1(\SO(2n))=\Z_2$; for $n=1$ it is the winding-one loop in
+$\SO(2)$ and has the same spin monodromy.
+The determinant square-root cover has exactly the same monodromy.
+Connected double covers of $\U(n)$ are determined by this index-two
+subgroup of its fundamental group.
+
+The square-root cover exists and is nontrivial in every rank. Odd rank is
+not the cause of its existence. Parity instead governs the preimages of
+the particular element $-I_n$:
+\[
+z^2=(-1)^n.
+\]
+For even $n$ these preimages have order two; for odd $n$ they have order
+four, squaring to the nontrivial deck element $(I_n,-1)$.
+
+\subsection{Exterior-algebra realization}
+
+The square-root cover and the following representation are standard;
+see \cite[Exercise 2.1.54, equation (2.1.55)]{Freed}.
+Fix the Fock convention in which the spin module restricted to the cover is
+\begin{equation}\label{eq:Fock}
+\Delta_{2n}\big|_{\widetilde{\U}(n)}
+\simeq\Lambda^*\C^n\otimes z^{-1}.
+\end{equation}
+The infinitesimal action of $B\in\mathfrak u(n)$ on $\Lambda^*\C^n$
+is corrected by $-\frac12\Tr B$. This correction is the action on the
+vacuum of the Clifford realization by creation and annihilation operators.
+Exponentiation requires precisely the factor $z^{-1}$ in
+\eqref{eq:tildeU}. The two chiral halves are even and odd exterior degree.
+Along the lifted scalar path
+$A=e^{it}I_n$, $z=e^{int/2}$, degree $p$ has weight
+\begin{equation}\label{eq:weights}
+q_p=p-\frac n2 .
+\end{equation}
+The path need not have period $2\pi$ upstairs; half-integral weights are
+weights of the covering group with this parameter.
+Using the conjugate Fock convention reverses the corresponding weight
+description. In rank five the degree-zero weight is $-5/2$ and the
+degree-five weight is $+5/2$.
+
+For $n=5$, the projectivized vacuum pure-spinor orbit is
+$\Spin(10)/\widetilde{\U}(5)\simeq\SO(10)/\U(5)$.
+The vacuum line transforms by $z^{-1}$, whose square is $\det^{-1}$.
+This is the square-root determinant character of the internal isotropy.
+By contrast, the line in $G_{m,5}$ transforms by $\det^2$.
+The comparison is a parity correspondence between two explicit
+constructions, not a duality identifying their groups or spaces.
+
+\subsection{The rank-four restriction inside the internal rank-five lift}
+
+The determinant embedding $\iota_4:\U(4)\to\SU(5)$ has an internal spin
+lift
+\[
+A\longmapsto(\iota_4(A),1)\in\widetilde{\U}(5).
+\]
+This is possible because its determinant is one. It does not contradict
+the absence of $G_{m,4}\to G_{m,5}$ induced by $\iota_4$.
+Let $V=\C^4$ and $d=\det V$. Then the defining rank-five space restricts as
+$V\oplus d^{-1}$. Equation~\eqref{eq:Fock}, with $z=1$, gives
+\begin{align}
+\Delta_{10}^+\big|_{\U(4)}
+&\simeq \mathbf1\oplus\Lambda^2V\oplus(V\otimes d^{-1})
+\oplus d\oplus(\Lambda^3V\otimes d^{-1}),\label{eq:branchplus}\\
+\Delta_{10}^-\big|_{\U(4)}
+&\simeq V\oplus d^{-1}\oplus\Lambda^3V
+\oplus(\Lambda^2V\otimes d^{-1})\oplus\mathbf1.\label{eq:branchminus}
+\end{align}
+These formulas follow by expanding
+$\Lambda^k(V\oplus d^{-1})=\Lambda^kV\oplus(\Lambda^{k-1}V\otimes d^{-1})$.
+The dimensions in either chirality sum to sixteen.
+
+Since $d(-I_4)=1$, the odd central eigenspaces in
+\eqref{eq:branchplus} and \eqref{eq:branchminus} are respectively
+\begin{equation}
+(V\oplus\Lambda^3V)\otimes d^{-1},
+\qquad V\oplus\Lambda^3V,
+\end{equation}
+each of dimension eight. The complementary eigenspaces also have
+dimension eight and central sign $+1$. Thus the full restricted
+sixteen-dimensional internal half-spin representation cannot be coupled
+as a unitary factor to a tangent spinor through $G_{m,4}$. Its odd
+central eigenspace can. This is a selection statement under the reduced
+$\U(4)$ group; it does not assert invariance of that eigenspace under
+the entire $\Spin(10)$ group.
+
+\section{Controlled spectral and physical consequences}\label{sec:physics}
+
+\subsection{Dimensional information and scale covariance}
+
+The bundle structure is dimensionless. In length units for connection
+components and with $\hbar=c=1$,
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Quantity & Dimension & Input determining it\\
+\midrule
+$A_\mu$ & $\mathrm{length}^{-1}$ & connection\\
+$F_{\mu\nu}$, $\Scal$ & $\mathrm{length}^{-2}$ & curvature, metric\\
+$\D$, its eigenvalues & $\mathrm{length}^{-1}$ & metric and connection\\
+$c_1$, index, integrated flux & dimensionless & topology\\
+Fermion field in $m$ dimensions & $\mathrm{length}^{-(m-1)/2}$ & kinetic normalization\\
+$\gYM^2$ in the trace gauge action & $\mathrm{length}^{m-4}$ & chosen action\\
+\bottomrule
+\end{tabular}
+\end{center}
+For a constant metric rescaling $g\mapsto R^2g$, with a fixed connection
+one-form, the Dirac operator scales under the natural spinor identification
+as $\D\mapsto R^{-1}\D$. Norms of curvature and scalar curvature scale
+as $R^{-2}$; topological fluxes and the index are unchanged. Consequently
+the finite quotient cannot select a numerical energy scale. For a chosen
+length $R$, the natural dimensionless data include $R\lambda$,
+$R^2\|F\|$, and the holonomy phases.
+
+\subsection{Flat tori: exact holonomy dependence}
+
+Consider a rectangular flat $m$-torus with side lengths $L_a$. Choose a flat
+background with commuting diagonalizable unitary lifts. On the universal
+cover use a parallel local gauge, and write the boundary conditions for
+the $j$th unitary component as
+\begin{equation}
+\psi_j(x+L_ae_a)=e^{2\pi i\beta_{ja}}\psi_j(x),\qquad
+\beta_{ja}=\eps_a+\theta_{ja}\pmod{\Z},
+\end{equation}
+where $\eps_a\in\{0,1/2\}$ is the spin sign and $\theta_{ja}$ is the unitary
+transition phase in this convention. The Fourier momenta are
+\begin{equation}
+p_{ja}(k)=\frac{2\pi}{L_a}(k_a+\beta_{ja}),\qquad k\in\Z^m.
+\end{equation}
+Clifford multiplication gives
+\begin{equation}\label{eq:torus}
+\lambda_{j,k,\pm}=\pm
+\left[\sum_a\left(\frac{2\pi(k_a+\beta_{ja})}{L_a}\right)^2\right]^{1/2}.
+\end{equation}
+For nonzero momentum the two signs each have half the spin-module
+dimension; zero momentum contributes the full spin module.
+
+Changing both representatives by a minus sign changes
+$\eps_a$ and $\theta_{ja}$ each by $1/2$, leaving $\beta_{ja}$ unchanged
+modulo integers. Changing the generalized lift itself can shift $\beta$
+by $1/2$ as in \eqref{eq:liftline}.
+For trivial phases there are zero modes. If every component is
+antiperiodic in one direction and periodic in the others, the smallest
+absolute eigenvalue is $\pi/L_a$ in that direction. These backgrounds all
+have zero curvature and vanishing positive-degree Chern--Weil forms.
+The degree-zero rank term is still $n$. Thus curvature alone
+does not determine the spectrum, and a spectral gap produced by flat
+holonomy can close continuously.
+
+\subsection{Response of the resolvent}
+
+For a fixed lift and metric, let $A_t=A+t a$, with $a$ a smooth
+skew-Hermitian adjoint-valued one-form. Then
+\begin{equation}
+\D_{A_t}=\D_A+tV,\qquad V=\sum_j\cl(e^j)a(e_j).
+\end{equation}
+The multiplication operator $V$ is bounded and self-adjoint on a closed
+manifold, and the common operator domain is $H^1(M,\W)$. For $z\notin\R$, let $R_A(z)=(\D_A-z)^{-1}$. The resolvent
+identity yields the exact linear response
+\begin{equation}
+\left.\frac{\dd}{\dd t}R_{A_t}(z)\right|_{t=0}
+=-R_A(z)V R_A(z),\qquad
+\left\|\frac{\dd R}{\dd t}(0)\right\|
+\leq\frac{\|V\|}{|\operatorname{Im}z|^2}.
+\end{equation}
+This is an operator response to a specified connection perturbation.
+It becomes a physical susceptibility only after the source and measured
+observable are identified. It does not require adding fields to the bundle
+construction.
+
+
+\subsection{Local stability of a minimal chiral kernel}
+
+An index fixes net chirality. At a background where the opposite kernel
+vanishes it also controls the exact kernel locally.
+
+\begin{proposition}\label{prop:kernelstability}
+Fix a closed even-dimensional manifold, its metric, and a generalized
+spin structure. Suppose $\ker\D_A^-=0$, and put
+$q=\ind\D_A^+$ and
+\[
+\delta^2=\min\spec(\D_A^+\D_A^-|_{\W^-})>0.
+\]
+For a smooth adjoint-valued skew-Hermitian one-form $a$, let
+$V=\cl(a)=\sum_j\cl(e^j)a(e_j)$. If $|t|\|V\|_{L^2\to L^2}<\delta$,
+then
+\begin{equation}\label{eq:kernelstable}
+\ker\D_{A+ta}^-=0,\qquad \dim\ker\D_{A+ta}^+=q.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Compactness and ellipticity give the positive lower eigenvalue in the
+definition of $\delta$. For $\eta\in H^1(M,\W^-)$,
+\[
+\|\D_{A+ta}^-\eta\|
+\geq\|\D_A^-\eta\|-|t|\|V\eta\|
+\geq(\delta-|t|\|V\|)\|\eta\|.
+\]
+The negative kernel therefore stays zero. The chiral operators have
+the same principal symbol throughout this path, so their Fredholm index
+is constant. This forces the positive kernel dimension to be $q$.
+\end{proof}
+
+\subsection{An exact spectral gap on the projective plane}
+\begin{proposition}\label{prop:exactgap}
+On a closed oriented Riemannian four-manifold set $F^-=(F-*F)/2$,
+where $F$ is the full gauge curvature acting in $\W$. Then
+\begin{equation}\label{eq:onesidedgap}
+\min\spec(\D_A^+\D_A^-)\ \ge\
+\frac43\inf_{x\in M}\left\{\frac{\Scal(x)}4+
+\lambda_{\min}\bigl(\cl(F^-)_x|_{\W^-_x}\bigr)\right\}.
+\end{equation}
+For the split Chern connections of the projective-plane family and their
+induced stabilizations, normalized by $[\omega]=h$,
+\begin{equation}\label{eq:exactgap}
+\delta^2=\min\spec(\D_A^+\D_A^-)=8\pi .
+\end{equation}
+\end{proposition}
+\begin{proof}
+In an oriented orthonormal coframe put $\Gamma=-\cl_1\cl_2\cl_3\cl_4$,
+$\cl_j=\cl(e^j)$. Checking one oriented basis pair and cyclic signs gives
+$\cl(*\alpha)=\cl(\alpha)\Gamma$ on two-forms. Thus the self-dual part
+annihilates $\W^-$. For a negative spinor $\eta$, the orthogonal
+projection off the Clifford trace gives, pointwise,
+\[
+0\le\sum_{j=1}^4|\nabla_j\eta+\tfrac14\cl_j\D_A^-\eta|^2
+=|\nabla\eta|^2-\tfrac14|\D_A^-\eta|^2 .
+\]
+Inserting its integral into the Dirac square and taking the lowest
+Rayleigh quotient proves \eqref{eq:onesidedgap}. This is the
+twistor estimate underlying Friedrich's untwisted bound \cite{Friedrich},
+applied here only to negative chirality with its actual gauge term.
+
+For these Fubini--Study connections $F^-=0$. The Ricci form is
+$6\pi\omega$: invariance makes it proportional to $\omega$, and its
+class is $2\pi c_1(T\CP^2)=6\pi h$. The real scalar curvature is
+$2\Lambda(6\pi\omega)=24\pi$, so \eqref{eq:onesidedgap} gives $8\pi$.
+
+To prove equality one needs an eigenspinor. In the Dolbeault realization
+each odd-rank background contains a coefficient line $H^{-1}$, also
+retained in the stabilization (for $r=0$ it is the sole original line).
+Use the Hermitian dual $v$ of a nonzero holomorphic section of $H$.
+Metric compatibility of the Chern connection yields $\nabla^{1,0}v=0$.
+Take a unitary normal frame $Z_1,Z_2$ with
+$\omega(Z_j,\bar Z_j)=i$. On this degree-zero coefficient,
+$F_{H^{-1}}=2\pi i\,\omega$, and consequently
+\[
+\bar\partial^*\bar\partial v
+=-\sum_j\nabla_{Z_j}\nabla_{\bar Z_j}v
+=-\sum_j F_{H^{-1}}(Z_j,\bar Z_j)v=4\pi v .
+\]
+Since $\D_A^2=2\Delta_{\bar\partial}$, $v$ has eigenvalue $8\pi$
+for the square. Then $\D_A^+v\ne0$ and is a negative eigenvector of
+$\D_A^+\D_A^-$ with the same eigenvalue. The nonzero chiral spectra of the square agree, by applying $\D^\pm$
+to each positive eigenspace. Thus $8\pi$ is the first nonzero squared
+eigenvalue of the full operator on these backgrounds. Charged
+eigenfunctions on $\CP^2$ were studied by Pope \cite{Pope}, and the
+line-twisted projective-space spectra are known \cite[eq.~(50) and App.~A]{DolanSpectrum}; the calculation here
+fixes the metric and line conventions directly. There is also a
+quantitative check from Theorem~1.1 and Sec.~2 of \cite{NakadPilca}.
+The $H^{-1}$ Dolbeault coefficient has spin-c determinant $H$. In their
+notation $m=2$, $p=3$, $q=-1$ and their scalar curvature is $24$.
+Their bound $(1-q^2/p^2)(m+1)^2$ is attained on $\CP^2$ and equals
+$8$. Rescaling to scalar curvature $24\pi$ multiplies that squared
+eigenvalue by $\pi$. Their line result checks the saturating summand;
+\eqref{eq:onesidedgap} handles the whole mixed-rank module.
+\end{proof}
+
+In particular the rank-five and rank-six examples each retain precisely
+one positive and no negative zero modes whenever
+$\|t\,\cl(a)\|_{L^2\to L^2}<\sqrt{8\pi}$, even if the perturbation
+mixes summands. This is a sufficient radius for connections, not a
+claim that a connection at that distance closes the gap. Under
+$g\mapsto R^2g$ the unperturbed gap becomes $\sqrt{8\pi}/R$.
+More generally on this fixed metric, any self-dual connection on either
+of these two structures has vanishing negative kernel by
+\eqref{eq:onesidedgap}, and hence one positive mode by its index;
+the exact positive gap value is asserted only for the displayed connections.
+
+\subsection{Conservation and dynamical assumptions}
+
+The operator is covariant under automorphisms of $P$ preserving the
+tangent-frame identification. A Dirac kinetic functional on these
+backgrounds is therefore globally meaningful. At the classical equation
+level a harmonic spinor has the real current
+$j_a=-i\langle\psi,\cl(e^a)\psi\rangle$, with the Hermitian product
+linear in its second entry. Metric compatibility gives
+\[
+\nabla^aj_a=-i\{-\langle\D_A\psi,\psi\rangle+
+\langle\psi,\D_A\psi\rangle\}=0
+\quad\text{when }\D_A\psi=0.
+\]
+The contraction cancels the gauge connection, so this expression is global.
+On a Riemannian manifold it is an identity for an elliptic field equation.
+Interpreting it as time evolution or a measured charge requires a
+Lorentzian or Hamiltonian realization. Quantum chiral conservation is further
+subject to the local anomaly discussed in Section~\ref{sec:index}.
+
+Neither topology nor the finite central quotient specifies a Hamiltonian
+for the gauge field, a temperature, a potential, or a relaxation mechanism.
+Consequently no phase transition, confinement scale, particle
+identification, or dispersion relation beyond an explicitly chosen
+background is deduced. The exact outputs here are allowed global fields,
+holonomy observables, flux constraints, operator bounds, and index-protected
+net chirality.
+
+\section{Conclusions}
+
+The central quotient converts two local sign obstructions into one global
+Clifford module when and only when their classes match. Its determinant
+character distinguishes even and odd ranks. Odd rank has a canonical
+reduction to a spin-c structure and an ordinary bundle with a prescribed
+determinant, yielding explicit index formulas. Even rank admits sign data
+invisible to its determinant.
+
+For unitary maps preserving the involution, the sharp common divisor of
+target ranks is $2^{\nu_2(n)}$. In odd rank the determinant
+embedding gives an exact odd-to-even stabilization. On $\CP^2$ this
+stabilization carries a rank-five background with one Dirac zero mode into
+a rank-six background with trivial determinant and the same induced kernel.
+The internal spinor comparison provides a second concrete consequence:
+under the determinant $\U(4)$ embedding, each internal half-spin module
+splits into eight even and eight odd central components.
+
+The resulting physics content is constrained by explicit operators and
+backgrounds. Flux and local anomaly coefficients depend on a declared
+normalization, net chirality is protected by the index, and flat holonomy
+can change a spectrum without changing curvature. The four-dimensional stabilization criterion separates index preservation
+from kernel preservation. For the normalized split connections, the exact gap $\sqrt{8\pi}$
+gives a sufficient stability radius even under changes mixing the stabilized
+summands. The same rank-six bundle admits the smooth odd-rank sources
+in \eqref{eq:preimagesCP}; only its parallel reductions split the given operator. For the chosen classical Dirac--Yang--Mills
+functional, the chiral zero modes give critical pairs with vanishing
+gauge current. Their gauge components minimize the trace action, while
+the full functional has indefinite spinor directions. Global anomalies,
+nonzero-current solutions, and quantum dynamics remain open here.
+
+\appendix
+\section{Low-rank consistency checks}
+
+At $n=1$, $G_{m,1}=\Spinc(m)$, $k_1=2$, and $E$ in
+Theorem~\ref{thm:factor} is the trivial line. Equation~\eqref{eq:LW}
+becomes
+$\D^2=\nabla^*\nabla+\Scal/4+\cl(F_L)/2$, and
+\eqref{eq:index4} becomes
+$\int(c_1(L)^2/8-p_1/24)$, the usual spin-c index.
+
+At even rank $n=2$, the inclusion
+$\SU(2)/\{\pm I\}\to H_2$ realizes a nonzero lifting obstruction with
+zero determinant; the construction is explicit in
+Section~\ref{sec:evenexample}. At ranks four and five, the determinant
+exponents are respectively one and two, and the unnormalized central
+curvature coefficients are $1/4$ and $1/10$. These numerical checks use
+the same trace and Clifford conventions throughout.
+
+\section{Complete coefficient formulas}
+
+For quick comparison, set $k=k_n$. The relevant expressions are
+\begin{align*}
+\Tr X&=x/k,\\
+\Tr X^2&=\Tr X_0^2+x^2/(nk^2),\\
+\Tr X^3&=\Tr X_0^3+3x\Tr X_0^2/(nk)+x^3/(n^2k^3),\\
+[\Ahat\Tr e^X]_4&=\tfrac12\Tr X_0^2+x^2/(2nk^2)-np_1/24,\\
+[\Ahat\Tr e^X]_6&=\tfrac16\Tr X_0^3+x\Tr X_0^2/(2nk)
++x^3/(6n^2k^3)-p_1x/(24k).
+\end{align*}
+These forms organize the same background geometry. The four-form computes
+an index on a closed four-manifold; the six-form has the distinct role of
+the local anomaly polynomial for a four-dimensional chiral theory.
+
+\section{Line-bundle cohomology on the projective plane}
+\label{app:cohomology}
+
+Here is an explicit computation supporting the zero-mode counts.
+Let $S=\C[z_0,z_1,z_2]$ with its usual grading and cover $\CP^2$
+by the standard affine charts $U_i=\{z_i\ne0\}$.
+This is the usual projective-space cohomology calculation
+\cite[Lemma 30.8.1]{Stacks}.
+The algebraic \v{C}ech complex for $\cO(k)$ is the degree-$k$ part of
+\[
+\bigoplus_i S[z_i^{-1}]
+\longrightarrow\bigoplus_{i<j}S[z_i^{-1},z_j^{-1}]
+\longrightarrow S[z_0^{-1},z_1^{-1},z_2^{-1}].
+\]
+It computes sheaf cohomology since the intersections are affine.
+Serre's comparison theorem \cite[Section 12, Theorem 1]{SerreGAGA}
+identifies these groups with holomorphic sheaf cohomology; the Dolbeault theorem
+gives the groups used in Section~\ref{sec:CP}.
+
+Decompose this complex by Laurent monomials
+$z_0^{a_0}z_1^{a_1}z_2^{a_2}$ with $a_0+a_1+a_2=k$.
+A monomial appears on an intersection with index set $I$ exactly when
+every negative exponent has its index in $I$. Let
+$N=\{j:a_j<0\}$.
+If $N$ is empty, its small \v{C}ech complex is that of a full simplex:
+it contributes one $H^0$ class and no higher class.
+If $|N|=1$, the complex has dimensions $1,2,1$ with exact differentials.
+If $|N|=2$, it has dimensions $0,1,1$ with an isomorphism as the last
+differential. If $|N|=3$, it has only its last one-dimensional term.
+These four cases prove
+\[
+H^1(\CP^2,\cO(k))=0\quad\text{for every }k.
+\]
+The first case counts nonnegative integer triples of sum $k$, giving
+$\dim H^0(\cO(k))=\binom{k+2}{2}$ for $k\geq0$ and zero otherwise.
+The last case counts strictly negative triples of sum $k$. Writing
+$a_j=-b_j-1$ reduces the count to nonnegative triples of sum $-k-3$.
+Thus
+\[
+\dim H^2(\cO(k))=
+\begin{cases}\binom{-k-1}{2},&k\leq-3,\\0,&k\geq-2.\end{cases}
+\]
+Taking $k=-r-1$ yields $\binom r2$ for $r\geq2$;
+taking $k=-1$ or $k=-2$ gives complete vanishing. This verifies each
+cohomology value used for ranks five and six without extrapolation.
+
+There is an independent characteristic-class consistency calculation.
+The Todd class is
+$\operatorname{Td}(T\CP^2)=1+3h/2+h^2$, so Riemann--Roch gives
+\[
+\chi(\cO(k))=\int e^{kh}(1+3h/2+h^2)
+=\frac{(k+1)(k+2)}2.
+\]
+The same value follows from the spin-c flux $\nu=k+3/2$:
+\[
+\int\Ahat(T\CP^2)e^{\nu h}
+=\frac{\nu^2}{2}-\frac18
+=\frac{(k+1)(k+2)}2.
+\]
+The flux formula agrees with \cite[equation (2.14)]{WWW}.
+For the active summand of \eqref{eq:CPspinor}, $k=-r-1$ and
+$\nu=1/2-r$; the other summands have $\nu=1/2$ and zero index.
+The characteristic-class calculation checks the net index; the \v{C}ech and
+Hodge arguments supply the separate chiral dimensions.
+
+
+
+\section{Computational methods and finite checks}\label{app:computation}
+
+The accompanying script \texttt{spin\_unitary\_verify.py} implements
+bounded checks of the formulas. Exact rational Laurent polynomials
+verify the degree-four and degree-six coefficients, the integral index
+regrouping, stabilization differences, and the projective-plane action.
+An ordered Clifford-blade implementation checks the scalar-curvature
+contraction on 55 Kulkarni--Nomizu generators whose exact span has
+dimension 20, the whole four-dimensional algebraic curvature space.
+All eight negative-support patterns in the three-chart \v{C}ech complex
+are checked exactly. Enumeration of all 32 exterior-basis vectors checks
+the two $8+8$ central-parity decompositions in rank five.
+
+The assistance disclosed below was used to develop candidate rank and
+spectral identities, find comparison sources, and prepare the verification
+code. Odd exterior-power dimensions through $n=128$ are compared with the
+predicted gcd; a separate Weyl-dimension implementation tests bounded
+highest weights through $n=10$. On $\CP^2$ the reverse index is compared
+with monomial counts for the separated line, and the $H^{-1}$ eigenvector
+is checked in an affine chart with K\"ahler potential
+$\log(1+|z|^2)/(2\pi)$. These are finite consistency tests. The proofs
+of smooth reduction, the rank divisor, and the global spectral gap are
+Theorems~\ref{thm:reverse}, \ref{thm:rankdiv} and
+Proposition~\ref{prop:exactgap}, respectively.
+
+An independent matrix representation uses Pauli matrices $\sigma_j$:
+\[
+\gamma=(\sigma_1\otimes I_2,\sigma_2\otimes I_2,
+\sigma_3\otimes\sigma_1,\sigma_3\otimes\sigma_2),\qquad
+c_j=i\gamma_j,\qquad \Gamma=-c_1c_2c_3c_4.
+\]
+For ranks $1,2,3,5,6$, all four Clifford directions and a real basis
+of $\mathfrak u(n)$ give 300 gauge one-form matrices $V$.
+Every matrix is Hermitian and has zero diagonal chiral blocks
+$\Pi_\pm V\Pi_\pm$, where $\Pi_\pm=(I\pm\Gamma)/2$ with the
+identity extended over the gauge factor. A mixed-chirality eigenspinor
+of $V$ gives a nonzero current, checking the need for the chirality
+hypothesis. A separate rational rectangular model
+$D_t^+=\left(\begin{smallmatrix}2-t&0&0\\0&3&0\end{smallmatrix}\right)$
+has index one for every $t$; at $t=2$ both chiral kernels grow by one.
+It checks the strict threshold in the stability estimate, not a
+projective-plane spectral gap.
+
+For Fourier tests the side lengths are $(1,1.3,1.7,2.1)$. Besides
+periodic and singly antiperiodic baselines with zero Fourier label, the pairs
+$(k,\beta)=((1,-2,0,3),(.13,.27,.41,.07))$ and
+$((-2,1,3,-1),(.37,.11,.23,.43))$ test generic phases.
+Matrix eigenvalues agree with the analytic formula to at most
+$5.4\times10^{-15}$. For the resolvent, the momentum is
+$(.3,-.7,.2,.9)$, the perturbation coefficients are
+$(.17,.23,-.31,.11)$, and $z=.7+1.3i$.
+The centered-difference errors in spectral norm are
+\begin{center}
+\begin{tabular}{@{}cc@{}}
+\toprule
+$h$ & error\\\midrule
+$0.2$ & $3.737\times10^{-4}$\\
+$0.1$ & $9.358\times10^{-5}$\\
+$0.05$ & $2.340\times10^{-5}$\\
+$0.025$ & $5.852\times10^{-6}$\\
+$0.0125$ & $1.463\times10^{-6}$\\\bottomrule
+\end{tabular}
+\end{center}
+The derivative norm is $0.1466434$, below the bound $0.2579230$.
+Step halving reduces the error by factors approaching four.
+The calculations use Python 3.12.14 and NumPy 2.3.5, with exact rational
+arithmetic for polynomial and rank calculations and complex128 for
+matrix spectra. No randomness or fitted parameters enter. The JSON
+output records all inputs, errors, software versions, and source hashes.
+These finite checks do not replace the analytic proofs or solve a
+discretized Dirac equation on $\CP^2$.
+
+\section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
+The author used ChatGPT for mathematical exploration, literature searches,
+verification code, and editing, and takes responsibility for this manuscript.
+
+\begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}
+\bibitem{Teleman}
+A. Teleman, \emph{Non-Abelian Seiberg--Witten theory and stable oriented
+pairs}, Int. J. Math. \textbf{8} (1997), 507--535.
+arXiv:alg-geom/9609020v3.
+\url{https://arxiv.org/abs/alg-geom/9609020}.
+
+\bibitem{FeehanLeness}
+P. M. N. Feehan and T. G. Leness,
+\emph{PU(2) monopoles and links of top-level Seiberg--Witten moduli spaces},
+J. Reine Angew. Math. \textbf{538} (2001), 57--133;
+arXiv:math/0007190.
+\url{https://arxiv.org/abs/math/0007190}.
+
+\bibitem{WWW}
+J. Wang, X.-G. Wen, and E. Witten, \emph{A new SU(2) anomaly},
+J. Math. Phys. \textbf{60} (2019), 052301.
+arXiv:1810.00844v4.
+\url{https://arxiv.org/abs/1810.00844}.
+
+\bibitem{DolanSzabo}
+B. P. Dolan and R. J. Szabo, \emph{Dimensional reduction and vacuum
+structure of quiver gauge theory}, JHEP \textbf{08} (2009), 038.
+arXiv:0905.4899v3 (2011).
+\url{https://arxiv.org/abs/0905.4899}.
+
+\bibitem{Mendelsohn}
+N. S. Mendelsohn and St. Olaf College Students, \emph{Divisors of
+binomial coefficients}, problem E2227, Amer. Math. Monthly
+\textbf{78} (1971), 201--202.
+\url{https://doi.org/10.2307/2317643}.
+
+\bibitem{Hong}
+S. Hong, \emph{The greatest common divisor of certain binomial
+coefficients}, C. R. Math. \textbf{354} (2016), 756--761,
+eq.~(1.1) and Theorem~1.1.
+\url{https://doi.org/10.1016/j.crma.2016.06.001}.
+
+\bibitem{Pope}
+C. N. Pope, \emph{Eigenfunctions and spin$^c$ structures in
+$\CP^2$}, Phys. Lett. B \textbf{97} (1980), 417--422.
+\url{https://doi.org/10.1016/0370-2693(80)90632-2}.
+
+\bibitem{NakadPilca}
+R. Nakad and M. Pilca, \emph{Eigenvalue estimates of the spin$^c$
+Dirac operator and harmonic forms on K\"ahler--Einstein manifolds},
+SIGMA \textbf{11} (2015), 054, Theorem~1.1 and Sec.~2.
+\url{https://doi.org/10.3842/SIGMA.2015.054}.
+
+\bibitem{DolanSpectrum}
+B. P. Dolan, I. Huet, S. Murray and D. O'Connor, \emph{A universal
+Dirac operator and noncommutative spin bundles over fuzzy complex
+projective spaces}, JHEP \textbf{03} (2008), 029, eq.~(50) and App.~A.
+\url{https://doi.org/10.1088/1126-6708/2008/03/029}.
+
+\bibitem{Merkurjev}
+A. S. Merkurjev, \emph{Maximal indexes of Tits algebras},
+Doc. Math. \textbf{1} (1996), 229--243.
+\url{https://doi.org/10.4171/DM/12}.
+
+\bibitem{TeichnerVogt}
+P. Teichner and E. Vogt, \emph{All 4-manifolds have spin$^c$ structures},
+unpublished note, Sec.~2, available from the
+\href{https://people.mpim-bonn.mpg.de/teichner/ewExternalFiles/spin.pdf}{authors' archive}.
+
+\bibitem{Ponge}
+R. Ponge, \emph{A new short proof of the local index formula and some of
+its applications}, Commun. Math. Phys. \textbf{241} (2003), 215--234.
+arXiv:math/0211333v5 (2004).
+\url{https://arxiv.org/abs/math/0211333}.
+
+\bibitem{AtiyahSinger}
+M. F. Atiyah and I. M. Singer,
+\emph{The index of elliptic operators. III},
+Ann. of Math. \textbf{87} (1968), 546--604.
+\url{https://annals.math.princeton.edu/1968/87-3/p07}.
+
+\bibitem{Hamilton}
+M. J. D. Hamilton, \emph{A lift of the Seiberg--Witten equations to
+Kaluza--Klein 5-manifolds}, J. Math. Phys. \textbf{62} (2021), 042304,
+Sec.~8.2. \url{https://arxiv.org/abs/1906.10108}.
+
+\bibitem{Bilal}
+A. Bilal, \emph{Lectures on anomalies}, arXiv:0802.0634 (2008).
+\url{https://arxiv.org/abs/0802.0634}.
+
+\bibitem{Lindstrom}
+A. Lindstr\"om, \emph{Uncoupled Dirac--Yang--Mills pairs on closed
+Riemannian spin manifolds}, arXiv:2601.22886 (2026), preprint.
+\url{https://arxiv.org/abs/2601.22886}.
+
+\bibitem{Freed}
+D. S. Freed, \emph{Geometry of Dirac operators},
+unpublished preliminary lecture notes, circa 1987.
+\url{https://web.ma.utexas.edu/users/dafr/DiracNotes.pdf}.
+
+\bibitem{Friedrich}
+T. Friedrich, \emph{Der erste Eigenwert des Dirac-Operators einer
+kompakten, Riemannschen Mannigfaltigkeit nichtnegativer
+Skalarkr\"ummung}, Math. Nachr. \textbf{97} (1980), 117--146.
+\url{https://doi.org/10.1002/mana.19800970111}.
+
+\bibitem{Stacks}
+The Stacks Project Authors, \emph{Cohomology of projective space},
+Section 30.8, Lemma 30.8.1, online reference, accessed December 1, 2026.
+\url{https://stacks.math.columbia.edu/tag/01XS}.
+
+\bibitem{SerreGAGA}
+J.-P. Serre, \emph{G\'eom\'etrie alg\'ebrique et g\'eom\'etrie analytique},
+Ann. Inst. Fourier \textbf{6} (1956), 1--42.
+\url{https://doi.org/10.5802/aif.59}.
+
+\end{thebibliography}
+\end{document}
